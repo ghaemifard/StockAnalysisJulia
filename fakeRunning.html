@@ -1,0 +1,901 @@
+<html style="background-color: black;">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.12.1.min.js"></script>
+    <script>
+        function changeBackColor(){
+            document.body.style.background = 'black';
+            
+        }
+    </script>
+    <style>
+        .mybold {
+            font-weight: bold;
+        }
+
+        .Danger {
+            background-color: rgba(225, 19, 19, 0.3);
+        }
+
+        .Success {
+            background-color: rgba(0, 255, 0, .3);
+        }
+
+        .risePrice {
+            color: rgba(15, 176, 15, 0.8)
+        }
+
+        .fallPrice {
+            color: rgba(236, 37, 37, 0.8);
+        }
+    </style>
+</head>
+
+<body style="padding-top: 20px; background-color: black;">
+    <h5 onclick="changeBackColor()" style="border-radius: 5px;padding: 5px; background-color: gray; color: white;">Total:<span id="tmoney"></span>,  Blocked Money:<span style="color: red;" id="bmoney"></span>, Usable Money: <span id="umoney" style="color: greenyellow;"></span></h5>
+    <h3 style="color: white;" onclick="changeBackColor()" class="text-center" dir="rtl"> <span style="color: greenyellow;" id="shortname">سسس</span> - <span id="fullName"></span> - <span id="bgroup"></span> - <span id="cgroup"></span> </h3>
+    <hr />
+
+    <div class="row">
+        <div class="col-sm-2 text-center" style="margin-top: -0;">
+
+            <p  style="font-family: 'Courier New', Courier, monospace ;" class="mybold">Range:  <span  style="color: white;" id="low"> 11</span>  <span  style="color: white;" id="high">22 </span> </p>
+            <p style="font-family: 'Courier New', Courier, monospace ;"  class="mybold">Allowed:  <span  style="color: white;" id="lowest"> 11</span> , <span  style="color: white;" id="highest">22 </span> </p>
+        
+        </div>
+        <div style="border-left: 1px solid black;margin-top: -0;margin-left: 0;" class="col-sm-2 text-center">
+           
+            <p  style="font-family: 'Courier New', Courier, monospace ;" class="mybold">Final: <span    style="font-size: large; color: white; background-color: blue;"
+                    id="final">1234</span> </p>
+            <p  style="font-family: 'Courier New', Courier, monospace ;" class="mybold">Yesterday: <span    style="font-size: large; color: yellow; background-color: black;"
+                    id="yfinal">1234</span> </p>
+            <p  style="font-family: 'Courier New', Courier, monospace ;" class="mybold">First: <span style="color: white;"  id="first">1234</span> </p>
+        </div>
+        
+        <div class="col-sm-2  text-center" style="margin-top: -0;margin-left: 0;">
+            <p style="font-family: 'Courier New', Courier, monospace ;"  class="mybold">Total: <span style="color: white;" id="total">1234</span> </p>
+            <p style="font-family: 'Courier New', Courier, monospace ;"  class="mybold">Volume: <span style="color: white;"  id="volume">1234</span> </p>
+            <p style="font-family: 'Courier New', Courier, monospace ;" class="mybold">Value: <span style="color: white;"  id="valu">1234</span> </p>
+        </div>
+        <div  style="height:240px;overflow:auto;" class="col-sm-3">
+            <table style="color: white;" id="open-order" class="table table-condensed">
+                <thead>
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Quantity</th>
+                        <th>OrderID</th>
+                        <th>Order Price</th>
+                        <th>Time</th> 
+                    </tr>
+                </thead>
+                <tbody id="open-order-body">
+                    
+                </tbody>
+            </table> 
+        </div>
+        <div  style="height:240px;overflow:auto;"  class="col-sm-3">
+            <table style="color: white;" id="port-table" class="table table-condensed">
+                <thead>
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Quantity</th> 
+                        <th>Price</th>
+                        <th>Action</th> 
+                    </tr>
+                </thead>
+                <tbody id="port-table-body">
+                    
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="containter">
+        <div class="row">
+            <div class="col-sm-6">
+
+                <p><span style="font-size: large; color: cornsilk;margin-left: 220px;font-family: 'Courier New', Courier, monospace ;" id="last">1234</span></p>
+
+                <table class="table table-condensed" style=" font-family: 'Courier New', Courier, monospace ; color: white;"  >
+                    <thead>
+                        <tr>
+
+                            <th class="Danger">No. Sell</th>
+                            <th class="Danger">Vol. Sell</th>
+                            <th class="Danger">Price Sell</th>
+
+                            <th>Diff</th>
+                            <th class="Success">Price. Buy</th>
+                            <th class="Success">Vol. Buy</th>
+                            <th class="Success">No. Buy</th>
+
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="rr1">
+                            <td class="Danger" id="sell1_nom">0</td>
+                            <td class="Danger" id="sell1_vol">0</td>
+                            <td class="Danger mybold " id="sell1_price">0</td>
+
+                            <td class=" mybold " id="bs1_diff">0</td>
+
+                            <td class="Success mybold " id="buy1_price">0</td>
+                            <td class="Success" id="buy1_vol">0</td>
+                            <td class="Success" id="buy1_nom">0</td>
+                        </tr>
+                        <tr id="rr2">
+                            <td class="Danger" id="sell2_nom">0</td>
+                            <td class="Danger" id="sell2_vol">0</td>
+                            <td class="Danger mybold " id="sell2_price">0</td>
+
+                            <td class=" mybold " id="bs2_diff">0</td>
+
+
+                            <td class="Success mybold " id="buy2_price">0</td>
+                            <td class="Success" id="buy2_vol">0</td>
+                            <td class="Success" id="buy2_nom">0</td>
+                        </tr>
+                        <tr id="rr3">
+                            <td class="Danger" id="sell3_nom">0</td>
+                            <td class="Danger" id="sell3_vol">0</td>
+                            <td class="Danger mybold " id="sell3_price">0</td>
+
+                            <td class=" mybold " id="bs3_diff">0</td>
+
+
+                            <td class="Success mybold " id="buy3_price">0</td>
+                            <td class="Success" id="buy3_vol">0</td>
+                            <td class="Success" id="buy3_nom">0</td>
+                        </tr>
+                        <tr id="rr4">
+                            <td class="Danger" id="sell4_nom">0</td>
+                            <td class="Danger" id="sell4_vol">0</td>
+                            <td class="Danger mybold " id="sell4_price">0</td>
+
+                            <td class=" mybold " id="bs4_diff">0</td>
+
+
+                            <td class="Success mybold " id="buy4_price">0</td>
+                            <td class="Success" id="buy4_vol">0</td>
+                            <td class="Success" id="buy4_nom">0</td>
+                        </tr>
+                        <tr id="rr5">
+                            <td class="Danger" id="sell5_nom">0</td>
+                            <td class="Danger" id="sell5_vol">0</td>
+                            <td class="Danger mybold " id="sell5_price">0</td>
+
+                            <td class=" mybold " id="bs5_diff">0</td>
+
+
+                            <td class="Success mybold " id="buy5_price">0</td>
+                            <td class="Success" id="buy5_vol">0</td>
+                            <td class="Success" id="buy5_nom">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p> <button style="color: white;;margin-left: 100px;" class="Success" onclick='Blink.msg("startDL", "");' >
+                    Start
+                </button>
+                <button style="color: white;margin-left: 100px;" class="Danger"  onclick='Blink.msg("stopDL", "");' >
+                    Stop
+                </button>
+                </p>
+            </div>
+            <div class="col-sm-6">
+                <div id='myDiv3'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+       
+        <div class="row">
+            <div class="col-sm-6">
+                <div id='myDiv'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div id='myDiv2'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv100'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div style="margin: 10px;" class="col-sm-12">
+                <div id='myDiv5'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv6'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="row">
+            <div class="col-sm-1"> 
+            </div>
+            <div class="col-sm-10">
+                <table  id="historyt" class="table table-condensed mybold" style=" font-family: 'Courier New', Courier, monospace ; color: white; margin: 20px;"  >
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Last</th>
+                            <th>Final</th>
+                            <th>First</th>
+                            <th>Yesterday</th>
+                            <th>Higest</th>
+                            <th>Lowest</th>
+                            <th>Volume</th>
+                            <th>Show</th> 
+                            
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>11</td>
+                            <td>11</td>
+                            <td>11</td>
+                            <td>11</td>
+                            <td>11</td>
+                            <td>11</td>
+                            <td>11</td>
+                            <td>11</td>
+                            <td>11</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-sm-1"> 
+            </div>
+        </div>
+    </div>
+
+
+
+</body>
+<script>
+    Number.prototype.format = function (n, x) {
+        var re = '\\d(?=(\\d{' + (x || 3) + '})+' + (n > 0 ? '\\.' : '$') + ')';
+        return this.toFixed(Math.max(0, ~~n)).replace(new RegExp(re, 'g'), '$&,');
+    }; 
+</script>
+
+<script>
+      
+    function historyTable(dates,lasts,finals,firsts,yfinals,lowests,highests,volumes){
+        
+        var days = ['یکشنبه', 'دوشنبه', 'سه شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه'];
+
+        if(hLoaded){
+            return
+        }
+        
+        for(var i=0;i<dates.length;i++){
+            var x=document.getElementById('historyt').insertRow(1);
+            var c0=x.insertCell(0);
+            var c1=x.insertCell(1);
+            var c2=x.insertCell(2);
+            var c3=x.insertCell(3);
+            var c4=x.insertCell(4);
+            var c5=x.insertCell(5);
+            var c6=x.insertCell(6);
+            var c7=x.insertCell(7);
+            var c8=x.insertCell(8);
+            
+            rdt = dates[i].toString();
+            rdt = `${rdt[0]}${rdt[1]}${rdt[2]}${rdt[3]}-${rdt[4]}${rdt[5]}-${rdt[6]}${rdt[7]}`;
+             
+            mt = rdt;
+            stl=""; 
+              
+            rdt = new Date(rdt);
+            dayName = days[rdt.getDay()]; 
+
+ 
+            c0.innerHTML = "<p " + stl+">"+mt + " (" +dayName +")</p>"
+            c1.innerHTML = lasts[i].format(0, 3, '.', ',') +" $ " + decoratePriceChange(givePercentSigned(lasts[i],yfinals[i]));
+            c2.innerHTML = finals[i].format(0, 3, '.', ',')+" $ " + decoratePriceChange(givePercentSigned(finals[i],yfinals[i]));
+            c3.innerHTML = firsts[i].format(0, 3, '.', ',')+" $ " + decoratePriceChange(givePercentSigned(firsts[i],yfinals[i]));
+            c4.innerHTML = yfinals[i].format(0, 3, '.', ',')+" $ ";
+            c5.innerHTML = lowests[i].format(0, 3, '.', ',')+" $ " + decoratePriceChange(givePercentSigned(lowests[i],yfinals[i]));
+            c6.innerHTML = highests[i].format(0, 3, '.', ',')+" $ " + decoratePriceChange(givePercentSigned(highests[i],yfinals[i]));
+            c7.innerHTML = volumes[i].format(0, 3, '.', ',');
+            
+             
+            cod = "Blink.msg(\"reNewLoad\", [\""+shortname+"\",\""+dates[i]+"\"]);"
+            
+            c8.innerHTML = "<button onclick='"+ cod +"' class='Success' >Details</button>";
+            hLoaded = true;
+
+             
+        }
+    }
+</script>
+
+
+
+<script>
+    function conDt(rdt){
+        rdt = rdt.toString()
+        return new Date(`${rdt[0]}${rdt[1]}${rdt[2]}${rdt[3]}-${rdt[4]}${rdt[5]}-${rdt[6]}${rdt[7]}`)
+    }
+    function plotHistory(xArr, startArr, closeArr, highArr, lowArr, vols) {
+        nx = xArr.map(conDt)
+        var trace1 = {
+
+        x: nx,
+
+        close: closeArr,
+
+        decreasing: { line: { color: '#7F7F7F' } },
+
+        high: highArr,
+
+        increasing: { line: { color: '#17BECF' } },
+
+        line: { color: 'rgba(31,119,180,1)' },
+
+        low: lowArr,
+
+        open: startArr,
+
+        type: 'candlestick',
+        xaxis: 'x',
+        yaxis: 'y'
+        };
+
+        var data = [trace1];
+
+        var layout = {
+        dragmode: 'zoom',
+        height: 800,
+        showlegend: false,
+        xaxis: {
+            rangeslider: {
+                visible: false
+            }
+        }
+        }; 
+
+        Plotly.newPlot('myDiv5', data, layout);
+
+        var data = [
+        {
+            x: nx,
+            y: vols,
+            type: 'bar'
+        }
+        ];
+
+        // Plotly.newPlot('myDiv6', data,layout);
+    }
+    function plotMe(xArr, startArr, closeArr, highArr, lowArr, vols) {
+        var trace1 = {
+
+            x: xArr,
+
+            close: closeArr,
+
+            decreasing: { line: { color: '#7F7F7F' } },
+
+            high: highArr,
+
+            increasing: { line: { color: '#17BECF' } },
+
+            line: { color: 'rgba(31,119,180,1)' },
+
+            low: lowArr,
+
+            open: startArr,
+
+            type: 'candlestick',
+            xaxis: 'x',
+            yaxis: 'y'
+        };
+
+        var data = [trace1];
+
+        var layout = {
+            dragmode: 'zoom',
+            showlegend: false,
+            xaxis: {
+                rangeslider: {
+                    visible: false
+                }
+            }
+        }; 
+
+        Plotly.newPlot('myDiv', data, layout);
+
+        var data = [
+            {
+                x: xArr,
+                y: vols,
+                type: 'bar'
+            }
+            ];
+
+        Plotly.newPlot('myDiv2', data);
+        
+
+        var trace1 = {
+
+            x: xArr,
+
+            close: closeArr.map(mapMe),
+
+            decreasing: { line: { color: '#7F7F7F' } },
+
+            high: highArr.map(mapMe),
+
+            increasing: { line: { color: '#17BECF' } },
+
+            line: { color: 'rgba(31,119,180,1)' },
+
+            low: lowArr.map(mapMe),
+
+            open: startArr.map(mapMe),
+
+            type: 'candlestick',
+            xaxis: 'x',
+            yaxis: 'y'
+            };
+
+            var data = [trace1];
+
+            var layout = {
+            dragmode: 'zoom',
+            showlegend: false,
+            xaxis: {
+                rangeslider: {
+                    visible: false
+                }
+            }
+            }; 
+
+        Plotly.newPlot('myDiv3', data, layout);
+
+    }
+    function mapMe(num){
+            return givePercentSigned(num,yfinal)
+    }
+</script>
+
+
+
+<script>
+    function givePercentSigned(num, base) {
+        if (num > base) {
+            return -1 * Math.trunc((base - num) / base * 10000) / 100
+        } else if (base > num) {
+            return Math.trunc((num - base) / base * 10000) / 100
+        } else {
+            return 0
+        }
+    }
+    function decoratePriceChange(pc) {
+        if (pc > 0) {
+            return "<span class=' risePrice ' >(" + pc + ")</span>"
+        } else if (pc < 0) {
+            return '<span class=" fallPrice ">(' + pc + ")</span>"
+        }
+        return "<span>(" + pc + ")</span>"
+    }
+
+</script>
+
+<script>
+    yfinal = 1;
+    shortname = "";
+    last = -1;
+    hLoaded = false;
+    rTimes = []
+    rLast = []
+    rLastMarker = []
+    rBuy = []
+    rBuyMarker = []
+    rSell = []
+    rSellMarker = []
+    prevVol = 0
+    prevNumTrans = 0
+    rond = 0
+
+    document.addEventListener("keydown", keyDownTextField, false);
+
+    function keyDownTextField(e) {
+        var keyCode = e.keyCode;
+        if(keyCode== ("Q").charCodeAt(0)) {
+            Blink.msg("loadDiag", "");
+             
+        }else if ((keyCode== ("O").charCodeAt(0))){
+            clearTable("open-order")
+
+            Blink.msg("loadOrders", "");
+        }else if(keyCode== ("P").charCodeAt(0)){
+             
+            Blink.msg("loadPort", "");
+        }else if(keyCode== ("W").charCodeAt(0)){
+            Blink.msg("devel", "");
+         
+        }else if(keyCode== ("V").charCodeAt(0)){
+            setTimeout(async () => {
+                const text = await navigator.clipboard.readText();
+                console.log(text);
+                gotoNemad(text)
+                }, 10);
+            // Blink.msg("run", "");
+        }
+
+    } 
+
+    function updateFirstData(yf, first, min, max) {
+        dd = document.getElementById("yfinal")
+        dd.innerHTML = parseInt(yf).format(0, 3, '.', ',') + "$";
+        yfinal = yf
+        dd = document.getElementById("first")
+        dd.innerHTML = parseInt(first).format(0, 3, '.', ',') + "$ " + decoratePriceChange(givePercentSigned(first, yf));
+        dd = document.getElementById("lowest")
+        dd.innerHTML = min.format(0, 3, '.', ',') + " $ " ;
+        dd = document.getElementById("highest")
+        dd.innerHTML = max.format(0, 3, '.', ',') + " $ " ;
+
+    }
+  
+ 
+    function updatePrice(time, fnl, last, numTrans, volume, min, max) {
+
+        dd = document.getElementById("final");
+        dd.innerHTML = parseInt(fnl).format(0, 3, '.', ',') + "$ " + decoratePriceChange(givePercentSigned(fnl, yfinal));
+        final = fnl;
+        dd = document.getElementById("last");
+        dd.innerHTML = parseInt(last).format(0, 3, '.', ',') + "$  " + decoratePriceChange(givePercentSigned(last, yfinal));
+        dd = document.getElementById("total");
+        dd.innerHTML = numTrans;
+        dd = document.getElementById("volume");
+        dd.innerHTML = volume.format(0, 3, '.', ',');
+        dd = document.getElementById("valu");
+        dd.innerHTML = (volume * yfinal).format(0, 3, '.', ',') + "$";
+
+        dd = document.getElementById("low")
+        dd.innerHTML = min.format(0, 3, '.', ',') + "$ " + decoratePriceChange(givePercentSigned(min, yfinal));
+        dd = document.getElementById("high")
+        dd.innerHTML = max.format(0, 3, '.', ',') + "$ " + decoratePriceChange(givePercentSigned(max, yfinal));
+
+
+    }
+    function updateQu(number, noBuy, volBuy, priceBuy, noSell, volSell, priceSell) {
+        elNomSell = document.getElementById("sell" + number + "_nom");
+        elVolSell = document.getElementById("sell" + number + "_vol");
+        elPriceSell = document.getElementById("sell" + number + "_price");
+        elDarsSell = document.getElementById("sell" + number + "_Time");
+
+        // elDarsSell.innerHTML =  decoratePriceChange(givePercentSigned(priceSell,yfinal));
+        elNomSell.innerHTML = noSell
+        elVolSell.innerHTML = volSell.format(0, 3, '.', ',');
+        even = "onclick='buy_sell_do(event,"+priceSell+")'"
+        // console.log(even)
+        elPriceSell.innerHTML = "<span "+even+">"+ priceSell.format(0, 3, '.', ',') + " $" + decoratePriceChange(givePercentSigned(priceSell, yfinal)) + "</span>"
+
+        elNomBuy = document.getElementById("buy" + number + "_nom");
+        elVolBuy = document.getElementById("buy" + number + "_vol");
+        elPriceBuy = document.getElementById("buy" + number + "_price");
+        elDarsBuy = document.getElementById("buy" + number + "_Time");
+        // elDarsBuy.innerHTML =  decoratePriceChange(givePercentSigned(priceBuy,yfinal));
+
+        even = "onclick='buy_sell_do(event,"+priceBuy+")'"
+        elNomBuy.innerHTML = noBuy;
+        elVolBuy.innerHTML = volBuy.format(0, 3, '.', ',');;
+        elPriceBuy.innerHTML = "<span "+even+">"+ priceBuy.format(0, 3, '.', ',') + "$ " + decoratePriceChange(givePercentSigned(priceBuy, yfinal)) +"</span>";
+
+
+        elDarsBuy = document.getElementById("bs" + number + "_diff");
+        elDarsBuy.innerHTML = (givePercentSigned(priceSell, yfinal) - givePercentSigned(priceBuy, yfinal)).format(2, 3, '.', ',');
+
+    }
+
+    function buy_sell_do(event,price){
+        var isRightMB;
+        e = event
+        e = e || window.event;
+
+        if ("which" in e)  // Gecko (Firefox), WebKit (Safari/Chrome) & Opera
+            isRightMB = e.which == 3; 
+        else if ("button" in e)  // IE, Opera 
+            isRightMB = e.button == 2; 
+
+        if (event.shiftKey){
+            Blink.msg("sellAt", price);
+            alert("Sell at " + price)
+        }else{
+            Blink.msg("buyAt", [price,yfinal,rond]);
+            alert("Buy at " + price)
+        }
+
+    }
+
+    function updateAllData(data){
+        // if (yfinal>10 && !hLoaded){
+        //     console.log("calling plsLoadHostory")
+        //     Blink.msg("plsLoadHostory", "");
+        // }else{
+        //     console.log("yfinal: "+yfinal)
+        //     console.log("hLoaded: "+hLoaded)
+        // }
+        
+        if(data.length>0 && data[0].length>0){
+            data = data[0];
+            yfinal = parseInt(data[3]);
+            tm = new Date(2020,1,1,parseInt(`${data[0][0]}${data[0][1]}`),parseInt(`${data[0][3]}${data[0][4]}`),parseInt(`${data[0][6]}${data[0][7]}`))
+            if (rTimes.length == 0 ) {
+                Blink.msg("loadDet",[`${data[0][0]}${data[0][1]}`,`${data[0][3]}${data[0][4]}`,`${data[0][6]}${data[0][7]}`])
+            }
+            rTimes.push(tm) 
+            dd = document.getElementById("final");
+            dd.innerHTML = parseInt(data[1]).format(0, 3, '.', ',') + "$ " + decoratePriceChange(givePercentSigned(parseInt(data[1]), yfinal));
+            // console.log(data[3])
+             
+            final = data[1];
+            last = parseInt(data[39])
+            rLast.push(givePercentSigned(last, yfinal))
+
+            dd = document.getElementById("last");
+            dd.innerHTML = parseInt(data[39]).format(0, 3, '.', ',') + "$  " + decoratePriceChange(givePercentSigned(data[39], yfinal));
+            dd = document.getElementById("total");
+            dd.innerHTML = data[6];
+            
+            diffNum = data[6] - prevNumTrans;
+            prevNumTrans = data[6]
+            dd = document.getElementById("volume");
+            dd.innerHTML = parseInt(data[7]).format(0, 3, '.', ',');
+            diffVol = data[7] - prevVol;
+            if(prevVol !=0){
+                if(diffNum!=0){
+                rLastMarker.push(Math.floor(diffVol/diffNum));
+                }else{
+                    rLastMarker.push(0);
+                }
+            }else{
+                rLastMarker.push(10)   
+            }
+            prevVol = data[7];
+            dd = document.getElementById("valu");
+            dd.innerHTML = parseInt(data[8]).format(0, 3, '.', ',') + "$";
+            // console.log(data[8])
+            dd = document.getElementById("low")
+            dd.innerHTML = parseInt(data[5]).format(0, 3, '.', ',') + "$ " + decoratePriceChange(givePercentSigned(parseInt(data[5]), yfinal));
+            dd = document.getElementById("high")
+            dd.innerHTML = parseInt(data[4]).format(0, 3, '.', ',') + "$ " + decoratePriceChange(givePercentSigned(parseInt(data[4]), yfinal));
+             
+            // console.log(data[4])
+
+            dd = document.getElementById("yfinal")
+            dd.innerHTML = parseInt(yfinal).format(0, 3, '.', ',') + "$";
+             
+            dd = document.getElementById("first")
+            dd.innerHTML = parseInt(data[2]).format(0, 3, '.', ',') + "$ " + decoratePriceChange(givePercentSigned(parseInt(data[2]), yfinal));
+            // dd = document.getElementById("lowest")
+            // dd.innerHTML = min.format(0, 3, '.', ',') + " $ " ;
+            // dd = document.getElementById("highest")
+            // dd.innerHTML = max.format(0, 3, '.', ',') + " $ " ;
+            
+
+            // console.log( data[2])
+            for (var number = 0;number<5;number++){
+                 
+                updateQu(number+1, 
+                parseInt(data[8+(number*6)+1]),
+                parseInt(data[8+(number*6)+2]),
+                parseInt(data[8+(number*6)+3]),
+                parseInt(data[8+(number*6)+6]),
+                parseInt(data[8+(number*6)+5]),
+                parseInt(data[8+(number*6)+4])
+                        )
+            }
+            
+            if (last % 50 == 0 && yfinal%50==0 && parseInt(data[11]) % 50==0 &&  parseInt(data[11]) % 50==0 ){
+                rond = 50;
+            }else if (last % 10 == 0 && yfinal%10==0 && parseInt(data[11]) % 10==0 &&  parseInt(data[12]) % 10==0 ){
+                rond = 10;
+            } 
+        }
+        redraw()
+    }
+
+    function detLoading(mTimes,mPrice,mMarker,sumVol,sumTrans){
+        yy = [];
+        for (i=0;i<mTimes.length;i++){
+            tm = new Date(2020,1,1,parseInt(`${mTimes[i][0]}${mTimes[i][1]}`),parseInt(`${mTimes[i][3]}${mTimes[i][4]}`),parseInt(`${mTimes[i][6]}${mTimes[i][7]}`));
+            yy.push(tm);
+        }
+
+        zz = [];
+        for (v=0;v<mPrice.length;v++){
+            zz.push(givePercentSigned(mPrice[v],yfinal));
+        } 
+        if(prevVol==0){
+            prevVol = sumVol;
+        }
+        if (prevNumTrans==0){
+            prevNumTrans = sumTrans;
+        }
+        rTimes = yy.concat(rTimes)
+        rLast = zz.concat(rLast)
+        rLastMarker = mMarker.concat(rLastMarker)
+    }
+
+    function redraw(){
+        var trace1 = {
+            x: rTimes,
+            y: rLast,
+            mode: 'markers',
+            type: 'scatter'
+            };
+
+            var trace2 = {
+            x: rTimes,
+            y: rLast,
+            mode: 'lines',
+            type: 'scatter'
+            };
+
+            var trace3 = {
+            x: rTimes ,
+            y: rLast,
+            marker: {
+                color: 'rgba(17, 157, 255,.34)',
+                size: normalize(rLastMarker,20),
+                // size: 20,
+                line: {
+                color: 'rgb(231, 99, 250)',
+                width: 1
+                }
+            },
+            mode: 'lines+markers',
+            type: 'scatter'
+            };
+
+            var data = [ trace3];
+
+            Plotly.newPlot('myDiv100', data);
+    }
+    function normalize(ls,mx){
+        res = [];
+        max = Math.max(...ls);
+        for (v=0;v<ls.length;v++){
+            res.push(Math.floor((ls[v]/max) * mx));
+        }
+        console.log(res)
+        return res;
+    }
+    function fillTitle(name,fullName,bgr,cgr) {
+        dd = document.getElementById("shortname");
+        dd.innerHTML = name;
+        dd = document.getElementById("fullName");
+        dd.innerHTML = fullName;
+        dd = document.getElementById("bgroup");
+        if (bgr == 1){
+            dd.innerHTML = "بورس"
+        }else if(bgr == 2){
+            dd.innerHTML = "فرابورس"
+        }else if(bgr == 3){
+            dd.innerHTML = "پایه زرد"
+        }else if(bgr == 4){
+            dd.innerHTML = "پایه نارنجی"
+        }
+
+         
+        dd = document.getElementById("cgroup");
+        dd.innerHTML = cgr;
+        
+        
+        shortname = name;
+
+    }
+    function loadOpenOrders(symbols,quants,oids,oprices,times){
+        clearTable("open-order") 
+
+        for (var i=0;i<symbols.length;i++){
+             
+            var x= document.getElementById('open-order').insertRow(1);
+            var c0= x.insertCell(0);
+            var c1= x.insertCell(1);
+            var c2= x.insertCell(2);
+            var c3= x.insertCell(3);
+            var c4= x.insertCell(4);
+
+            c0.innerHTML = symbols[i]
+            c1.innerHTML = quants[i].format(0, 3, '.', ',') ;
+            c2.innerHTML =   "<button style='color:white;' class='Danger' onclick='Blink.msg(\"remOrder\", \"" + oids[i] + "\");' > Remove</button>"
+            c3.innerHTML = oprices[i]
+            c4.innerHTML = times[i]
+        }
+    }
+
+    function loadPortfolio(symbols,amounts,avgPrices,isins){
+        clearTable("port-table")
+
+        for (var i=0;i<symbols.length;i++){ 
+
+            var x = document.getElementById('port-table').insertRow(1);
+            var c0=x.insertCell(0);
+            var c1=x.insertCell(1);
+            var c2=x.insertCell(2);
+            var c3=x.insertCell(3);
+
+            if (symbols[i] == shortname){
+                c0.innerHTML = "<span class='badge bg-info text-dark'>"+ symbols[i] + "</span>"
+                avgPer = 0
+                avgPerHtml = ""
+                if(last>=avgPrices[i]){
+                    avgPer = Math.floor(   (   (last-avgPrices[i])   /   last) * 10000 )/100;
+                    avgPerHtml = "<span style='color:green;'> " + avgPer + "</span>";
+                }else{
+                    avgPer = -1* Math.floor(avgPrices[i]-last / avgPrices[i]);
+                    avgPer = Math.floor(   (   (avgPrices[i]-last)   /   avgPrices[i]) * 10000 )/100;
+                    avgPerHtml = "<span style='color:red;'> " + avgPer + "</span>"
+                }
+                avg = avgPrices[i].format(0, 3, '.', ',') + "$ ";
+
+                c2.innerHTML = avg + avgPerHtml;
+            }else{
+                c0.innerHTML = symbols[i]
+                c2.innerHTML = avgPrices[i].format(0, 3, '.', ',') + "$ ";
+            }
+            
+            c1.innerHTML = amounts[i].format(0, 3, '.', ',');
+             
+            c3.innerHTML = `<button onclick='gotoNemad("${symbols[i]}")' class="Success" style="color:white;">Go</button> ` 
+           
+        }
+    }
+
+    function gotoNemad(n){
+        Blink.msg("loadNemad", n);
+    }
+
+    function clearTable(table){
+        var num = document.getElementById(table).rows.length;
+        for (var i= num-1;i>0;i--)		
+            document.getElementById(table).deleteRow(i);
+    }
+
+    
+
+    function loadMoney(tmon,bmon,umon){
+        dd = document.getElementById("tmoney");
+        dd.innerHTML = parseInt(tmon).format(0, 3, '.', ',') + "$ "
+        dd = document.getElementById("bmoney");
+        dd.innerHTML = parseInt(bmon).format(0, 3, '.', ',') + "$ "
+        dd = document.getElementById("umoney");
+        dd.innerHTML = parseInt(umon).format(0, 3, '.', ',') + "$ "
+    }
+
+    Blink.msg("loaded", "");
+     
+</script>
+
+</html>

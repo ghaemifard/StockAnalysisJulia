@@ -1,0 +1,47 @@
+# ==========================
+# Julia
+# ==========================
+
+# Compiled cache (if created inside the project)
+*.ji
+sessions/
+test0/
+# Temporary files
+*.tmp
+*.log
+pid.txt
+# Julia history (if it ends up in the project)
+.repl_history.jl
+
+# ==========================
+# VS Code
+# ==========================
+
+.vscode/
+
+# Uncomment if you want to share recommended VS Code settings
+# !.vscode/extensions.json
+# !.vscode/settings.json
+
+# ==========================
+# Operating System
+# ==========================
+
+.DS_Store
+Thumbs.db
+
+# ==========================
+# Build / Output
+# ==========================
+
+build/
+dist/
+
+# ==========================
+# Python (if using PyCall or PythonCall)
+# ==========================
+
+.venv/
+venv/
+__pycache__/
+*.pyc

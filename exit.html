@@ -1,0 +1,183 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+         
+        <style>
+            .succ {
+                color: green;
+            }
+            .dang{
+                color: red;
+            }
+            .theTitle{
+                font-size: large;
+                font-weight: bold;
+                background: darkgray;
+                border-radius: 10px;
+            }
+            .theItem{
+                padding-left: 20px;
+                border: 1px solid red;
+                border-radius: 25px;
+                margin: 5px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container" id="main">
+            <!-- <div class="row" style="border: 1px solid black; border-radius: 5px;width: 50%;">
+                <p class="text-center"> <span> <input name="nemad" value="nemad" type="radio" /></span>  <span onclick="checkCurrentRadio(this.parentElement)" >Nemad</span> </p>
+                <div onclick="checkCurrentRadio(this)">
+                    <p style="float: left;"> <input name="nemad" value="nemad__num" type="radio" /> </p>
+                    <p style="float: left;padding-left:20px ;"> Type 1 </p> 
+                    <p style="float: left;padding-left:20px ;"> Type 1 </p> 
+                    <p style="float: left;padding-left:20px ;"> Type 1 </p> 
+                    <p style="clear: both;"></p>
+                </div> 
+            </div> -->
+
+           
+            
+        </div>
+        <div style="position: fixed; top: 10px; right: 10px; width: 600px;overflow-y: scroll;height: 700px;">
+            <div class="container">
+                <div class="row"  style="margin : 10px;border-top: 1px solid black;padding: 10px;">
+                    <div class="col-sm-2">
+                        <select style="height: 490px;" name="exitList" id="exitList" multiple>
+                            <option value="1">Below -5</option>
+                            <option value="2">Above +2</option>
+                            <option value="3">Zlema Short</option>
+                            <option value="4">Zlema Med</option>
+                            <option value="5">Zlema Long</option> 
+                            <option value="6">Super Short</option>
+                            <option value="7">Super Med</option>
+                            <option value="8">Super Long</option>
+                            <option value="9">Schaff Down </option>
+                            <option value="10">Vigor Down</option>
+                            <option value="11">Stochastic Down</option>
+                            <option value="13">Didi Down </option>
+                            <option value="14">Klinger Down </option>
+                            <option value="15">Hawk CrossedDown </option>
+                            <option value="16">Weis CrossedDown </option> 
+ 
+                            <option value="53">Zlema Short 5</option>
+                            <option value="54">Zlema Med 5</option>
+                            <option value="55">Zlema Long 5</option> 
+                            <option value="56">Super Short 5</option>
+                            <option value="57">Super Med 5</option>
+                            <option value="58">Super Long 5</option>
+                            <option value="59">Schaff Down 5</option>
+                            <option value="510">Vigor Down 5</option>
+                            <option value="511">Stochastic Down 5</option>
+                            <option value="513">Didi Down 5</option>
+                            <option value="514">Klinger Down 5</option>
+                            <option value="515">Hawk CrossedDown 5 </option>
+                            <option value="516">Weis CrossedDown 5</option> 
+                            
+
+                        </select>
+                    </div> 
+                    <div class="col-sm-1">
+                        <select style="height: 30px;" name="periodList" id="periodList" >
+                                <option value="1">Daily</option>
+                                <option value="2">Intra-Day</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-1">
+                        <button style="margin-top: 5px;" onclick="addItem()"> Add </button> <br/>
+                        <button style="margin-top: 5px;" onclick="remove()" > Remove </button> <br/>
+                        <button style="margin-top: 5px;" onclick="reload()"> Reload </button> <br/> 
+                        <button style="margin-top: 5px;" onclick="Blink.msg('expired','')"> Expired </button> <br/> 
+
+                    </div>
+                    
+                     
+                </div>
+            </div>
+        </div>
+    </body>
+<script>
+    function emptyMain(){
+        main = document.getElementById("main")
+        main.innerHTML = "";
+    }
+    function reload(){
+        emptyMain()
+        Blink.msg("reloadExits","")
+
+    }
+    function onReload(html){
+        main = document.getElementById("main")
+        main.innerHTML = html
+    }
+    function addItem(){
+            
+            var types = [];
+            for (var option of document.getElementById('exitList').options)
+            {
+                if (option.selected) {
+                    types.push(option.value);
+                }
+            }
+
+            period = document.getElementById('periodList').value;
+
+            // console.log(types);
+
+            main = document.getElementById('main');
+            inps = main.getElementsByTagName('input');
+             
+            temp = null
+            for (var i of inps){
+                if (i.checked){
+                    temp = i;
+                    break; 
+                }
+            }
+            if (temp!=null){
+                emptyMain()
+                // console.log(temp.value) 
+                Blink.msg("addExitItem",[temp.value,period,types])
+            }  
+    }
+    function remove(){
+        temp = null
+        main = document.getElementById('main');
+        inps = main.getElementsByTagName('input');
+        for (var i of inps){
+            if (i.checked){
+                temp = i;
+                break; 
+            }
+        }
+        if (temp!=null){
+            emptyMain()
+            Blink.msg("removeExitItem",temp.value)
+        }
+
+
+    }
+    function checkCurrentRadio(e){
+         inp = e.getElementsByTagName("input")
+         inp[0].checked = true
+    }
+    document.addEventListener("keydown", keyDownTextField, false);
+
+    function keyDownTextField(e) {
+        var keyCode = e.keyCode;
+        if(keyCode== ("W").charCodeAt(0)) {
+            Blink.msg("devs", ""); 
+        }else if(keyCode== ("R").charCodeAt(0)) {
+            remove();
+        }else if(keyCode== ("A").charCodeAt(0)) {
+            addItem();
+        }else if (keyCode == 8 || keyCode==13){
+              reload();
+        } 
+    }
+</script>
+</html>

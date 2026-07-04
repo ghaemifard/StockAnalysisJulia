@@ -1,0 +1,1073 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <style>
+        .mybar{
+            width: 1000px;
+            height: 10px;
+            background-color: red;
+            display: block;
+            float: left;
+        }
+        .lastp{
+            clear: both;
+            position: relative;
+            top:-20px
+        }
+        .finalp{
+            clear: both;
+            position: relative;
+            top:-20px;
+            left:400px;
+            font-weight: bold;
+        }
+        .redpart{
+            background-color: red;width: 250px;height: 5px;float: left; border-radius: 5px;
+        }
+        .greenpart{
+            border-radius: 5px;background-color: green;width: 250px; float: left;height: 5px;display: block;
+        }
+        .range{
+            position: relative;top:-50px;left: 50px;height: 15px;border-radius: 10px;width: 150px;border: 1px solid black;
+        }
+        .darsad-last{
+            position: relative;
+            top : -85px;
+            left: 520px;
+        }
+        .darsad-final{
+            position: relative;
+            top : -75px;
+            left: 520px;
+        }
+        .headname{
+            margin:10px;margin-left: 200px;
+            font-weight: 900;
+            font-size: medium;
+        }
+        .mybox{
+            margin: 10px;
+            margin-top: -20px;
+            margin-bottom: -20px;
+        }
+        .risePrice{
+            background-color: green;
+            color: white;
+        }
+        .fallPrice{
+            background-color: rgb(247, 67, 67);
+            color: white;
+            font-size: small;
+            
+            /* background-color: green; */
+        }
+        .zard{
+            background-color: yellow;
+            width: 10px;
+            height: 10px;
+            display: inline-block;
+            margin-left: 5px;
+        }
+        .narenji{
+            background-color: orange;
+            margin-left: 5px;
+            width: 10px;
+            height: 10px;
+            display: inline-block;
+        }
+        .avval{
+            background-color: lime;
+            width: 10px;
+            height: 10px;
+            display: inline-block;
+            margin-left: 5px;
+        }
+        .norm{
+            background-color: green;
+            width: 10px;
+            height: 10px;
+            display: inline-block;
+            margin-left: 5px;
+        }
+        .dontShow{
+            display: none;
+        }
+        .mFirst{
+            position: relative;top:-110px;left: 0px;
+        }
+        .makebox{
+            border: 1px solid black;
+            border-radius: 5px;
+            padding: 10px; 
+        }
+        .greenn{
+            color: green;
+        }
+        .rednn{
+            color: red;
+        }
+        .graynn{
+            color: rgb(21, 20, 20);
+        }
+        .tdElem{
+                border: 1px solid black; 
+                margin: 2px;
+                min-width: 15px;
+                max-width: 15px;
+                height: 15px;
+            }
+            .tdBgG{
+                background-color: green;
+            }
+
+            .tdBgR{
+                background-color: red;
+            }
+            .tdBgN{
+                background-color: gray;
+            }
+            .tdBgLR{
+                background-color: darkorange;
+            }
+
+            .tdBgLG{
+                background-color: lightgreen;
+            }
+
+    </style>
+    </head>
+    
+    <body  >
+         <hr/>
+        <div id="nemads">
+            <!-- <div id="khavar" class="mybox">
+                <input class="group" type="hidden" value="0"/>
+                <input class="category" type="hidden" value="0"/> 
+                <input class="fullName" type="hidden" value="0"/> 
+                <input class="realMin" type="hidden" value="2371"/> 
+                <input class="realMax" type="hidden" value="2517"/> 
+                <input class="yfinal" type="hidden" value="2444"/> 
+                <input class="first" type="hidden" value="2390"/> 
+                <input class="rlast" type="hidden" value="0"/> 
+                <input class="rfinal" type="hidden" value="0"/> 
+                <div onclick="showDetail(this)" class="headname">yyyy <span class="narenji"></span></div>
+                <div  onclick="showQ('')"  class="redpart" ></div>
+                <span  onclick="showQ('')" class="greenpart" ></span>
+                
+                <div class="lastp">v</div>
+                <div class="finalp">^</div>
+                <div class="range" ></div>
+                <div onclick="addToFav('')" class="darsad-last">3.3</div>
+                <div onclick="remFav('')" class="darsad-final">-2.2</div>
+                <div class="mFirst">|</div>
+                <hr style="margin-top:-50px;"/>
+            </div> -->
+            
+            <!-- <div onmouseover="showDataOnHover(this)" id="{shortnameid}" class="mybox">
+                <input class="group" type="hidden" value="{group}"/>
+                <input class="category" type="hidden" value="{category}"/> 
+                <input class="fullName" type="hidden" value="{fullName}"/> 
+                <input class="realMin" type="hidden" value="{realMin}"/> 
+                <input class="realMax" type="hidden" value="{realMax}"/> 
+                <input class="yfinal" type="hidden" value="{yfinal}"/> 
+                <input class="first" type="hidden" value="{first}"/> 
+                <input class="rlast" type="hidden" value="0"/> 
+                <input class="rfinal" type="hidden" value="0"/> 
+                <div onclick="showDetail(this)" class="headname">{shortname}<span class="{bgroup}"></span></div>
+                <div  onclick="showQ('{shortname}')" class="redpart" ></div>
+                <span  onclick="showQ('{shortname}')"  class="greenpart" ></span>
+                
+                <div class="lastp">v</div>
+                <div class="finalp">^</div>
+                <div  onclick="showQ('{shortname}')"   class="range" ></div>
+                <div  onclick="addToFav('{shortname}')"  class="darsad-last">1.1</div>
+                <div  onclick="remFav('{shortname}')"  class="darsad-final">-1.1</div>
+                <div class="mFirst">|</div>
+                <div style="position: relative; top: -100px;font-weight: bold;">
+                    <span >RSI-D: <span class="rsi-d-v" >80</span></span>
+                    <span style="margin-left: 32px;" >RSI-5: <span class="rsi-5-v" >80</span></span>
+                    <span  style="margin-left: 28px;">RSI-1: <span  class="rsi-1-v" >40</span></span>
+                    <span  style="margin-left: 20px;">ATX-D: <span  class="atx-d-v" >40</span></span>
+                    <span  style="margin-left: 20px;">ATX-5: <span  class="atx-5-v" >40</span></span>
+                    <span  style="margin-left: 20px;">ATX-1: <span  class="atx-1-v" >40</span></span>
+                </div>
+                <div style="position: relative; top: -100px;font-weight: bold;margin-left: 150px;">
+                    <table class="d-status">
+                   </table>
+                </div>
+                <div style="position: relative; top: -95px;font-weight: bold;">
+                    
+                    <table class="smallGrid">
+                        <tr>
+                            <td class="tdElem tdBgLG"></td>
+                            <td class="tdElem tdBgLG"></td>
+                            <td class="tdElem tdBgLG"></td>
+                            <td class="tdElem tdBgLG"></td>
+                            <td class="tdElem tdBgLG"></td>
+                            <td class="tdElem tdBgLG"></td>
+                            <td class="tdElem tdBgLG"></td>
+                            <td class="tdElem tdBgLG"></td>
+                            <td class="tdElem tdBgLG"></td>
+                            <td class="tdElem tdBgLG"></td>
+                        </tr>
+                    </table>
+                </div>
+                 
+                
+                <hr style="margin-top:-50px;"/>
+            </div> -->
+
+        </div>
+              
+        
+        <!-- <div style="position: sticky; top: 10px; left: 700px; width: 600px;"> -->
+        <div style="position: fixed; top: 10px; right: 10px; width: 600px;overflow-y: scroll;height: 700px;">
+            <div class="container" >
+                <div class="row">
+                    <div class="col-sm-1">
+                        <input type="checkbox" checked onchange="groupChange(1,this)" >Bourse</input>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="checkbox" checked onchange="groupChange(2,this)" >FaraBourse</input>
+                    </div>
+                    <div class="col-sm-1">
+                        <input type="checkbox"  checked onchange="groupChange(3,this)" >Zard</input>
+                    </div>
+
+                    <div class="col-sm-1">
+                        <input type="checkbox" checked onchange="groupChange(4,this)" >Narenji</input>
+                    </div>
+                    
+                </div>
+                <div class="row makebox" style="margin: 2px;" >
+                    <div class="col-sm-1">
+                        Search:
+                    </div>
+                    <div class="col-sm-1">
+                        <input type="text" oninput="nemadsearch(this)">
+                    </div>
+                </div>
+
+                <div class="row"  style="margin : 10px;border-top: 1px solid black;padding: 10px;" >
+                    <div class="col-sm-1">
+                        <button onclick="showPositives()">Postivies</button>
+                    </div>
+                    <div class="col-sm-1">
+                        <button onclick="showNegtaives()">Negatives</button>
+                    </div>
+                    <div class="col-sm-1">
+                        <button onclick="showFinalPostive()">FinalPos</button>
+                    </div>
+
+                    <div class="col-sm-1">
+                        <button onclick="showFinalNegatives()">FinalNeg</button>
+                    </div>
+                    
+
+                </div>
+                <div class="row"  style="margin : 10px;border-top: 1px solid black;padding: 10px;" >
+                    <div class="col-sm-2">
+                        <input type="number" id="uptrenddays" value="3" />
+                    </div>
+                    <div class="col-sm-1">
+                        <button onclick="findUptrends()">UpTrends</button>
+                    </div>
+                    <div class="col-sm-1">
+                        <button onclick="showFavs()">Favorites</button>
+                    </div>
+                </div>
+
+                <div class="row" style="margin : 10px;border-top: 1px solid black;padding: 10px;">
+                    <div class="col-sm-2">
+                        <input type="number" id="percFilter" value="3" />
+                    </div>
+                    <div class="col-sm-1">
+                        <button onclick="showGreaterThan()">Greater</button>
+                    </div>
+                    <div class="col-sm-1">
+                        <button onclick="showLowerThan()">Lower</button>
+                    </div>
+                </div>
+                <div class="row"  style="margin : 10px;border-top: 1px solid black;padding: 10px;">
+                    <div class="col-sm-2">
+                        <input type="number" id="rsiBelValue" value="33" />
+                    </div>
+                    <div class="col-sm-1">
+                        <button onclick="rsiFilter(60*1000*60*23,true)">RSI-D</button>
+                    </div>
+                    <div class="col-sm-1">
+                        <button onclick="rsiFilter(60*1000*5,true)">RSI-5</button>
+                    </div>
+                    <div class="col-sm-1">
+                        <button onclick="rsiFilter(60*1000,true)">RSI-1</button>
+                    </div>
+                </div>
+                <div class="row"  style="margin : 10px;border-top: 1px solid black;padding: 10px;">
+                    <div class="col-sm-2">
+                        <input type="number" id="rsiAboValue" value="60" />
+                    </div>
+                    <div class="col-sm-1">
+                        <button onclick="rsiFilter(60*1000*60*23,false)">RSI-D</button>
+                    </div>
+                    <div class="col-sm-1">
+                        <button onclick="rsiFilter(60*1000*5,false)">RSI-5</button>
+                    </div>
+                    <div class="col-sm-1">
+                        <button onclick="rsiFilter(60*1000,false)">RSI-1</button>
+                    </div>
+                </div>
+                
+                <div class="row"  style="margin : 10px;border-top: 1px solid black;padding: 10px;">
+                    <div class="col-sm-2">
+                        <button onclick='Blink.msg("macd-mg",[60*1000*60*23,true])' >MACD D Cross S</button>
+                    </div>
+                    <div class="col-sm-2">
+                        <button onclick='Blink.msg("macd-mg",[60*1000*5,true])' >MACD 5 Cross S</button>
+                    </div>
+                    <div class="col-sm-2">
+                        <button onclick='Blink.msg("macd-mg",[60*1000,true])' >MACD 1 Cross S</button>
+                    </div>
+                     
+                </div>
+
+                
+                <div class="row"  style="margin : 10px;border-top: 1px solid black;padding: 10px;">
+                    <div class="col-sm-2">
+                        <button onclick='Blink.msg("macd-mg",[60*1000*60*23,false])' >MACD D Cross 0</button>
+                    </div>
+                    <div class="col-sm-2">
+                        <button onclick='Blink.msg("macd-mg",[60*1000*5,false])'  >MACD 5 Cross 0</button>
+                    </div>
+                    <div class="col-sm-2">
+                        <button onclick='Blink.msg("macd-mg",[60*1000,false])'  >MACD 1 Cross 0</button>
+                    </div>
+                     
+                </div>
+
+                <div class="row"  style="margin : 10px;border-top: 1px solid black;padding: 10px;">
+                    <div class="col-sm-1">
+                        <button onclick='Blink.msg("zlema-crossed-5",[1])' >Zlema5</button>
+                    </div>
+                    <div class="col-sm-2">
+                        <button onclick='Blink.msg("vigor-5",[1])'  >Vigor 5</button>
+                    </div>
+                    <div class="col-sm-2">
+                        <button onclick='Blink.msg("hawk-weis-5",[1])'  >Hawk Weise 5</button>
+                    </div>
+                    <div class="col-sm-1">
+                        <button onclick='Blink.msg("stock-5",[1])'  >Stoch5</button>
+                    </div>
+                </div>
+
+                <div class="row"  style="margin : 10px;border-top: 1px solid black;padding: 10px;">
+                    <div class="col-sm-2">
+                        <button onclick='Blink.msg("showPortfolio",[1])' >Portfolio</button>
+                    </div>
+                    <div class="col-sm-2">
+                        <button onclick='Blink.msg("sellPortfolioSuprt",[1])'  >Sell for SuperT</button>
+                    </div>
+                    <div class="col-sm-2">
+                        <button onclick='Blink.msg("sellPortfolioZlema",[1])'  >Sell for Zlema</button>
+                    </div> 
+                </div>
+                <div class="row"  style="margin : 10px;border-top: 1px solid black;padding: 10px;">
+                    <div class="col-sm-2">
+                        <select style="height: 200px;" name="indBuyList" id="indBuyList" multiple>
+                            <option value="66">RSI</option>
+                            <option value="1">Zlema Short</option>
+                            <option value="2">Zlema Med</option>
+                            <option value="3">Zlema Long</option>
+                            <option value="4">Super Short</option>
+                            <option value="5">Super Med</option>
+                            <option value="6">Super Long</option>
+                            <option value="7">Chalkin</option>
+                            <option value="8">MACD</option>
+                            <option value="9">Force</option>
+                            <option value="10">Vigor</option>
+                            <option value="11">Schaff Below</option> 
+                            <option value="111">Schaff Up</option> 
+                            <option value="12">Know</option>
+                            <option value="13">DiDi</option>
+                            <option value="14">Klinger</option>
+                            <option value="15">Stoch Below</option>
+                            <option value="16">Stoch Cross</option>
+                            <option value="17">CCI</option>
+                            
+
+                            <option value="20">Green Hawkeye</option>
+                            <option value="21">Red Hawkeye</option>
+                            <option value="22">Hawk CrossdGreen</option>
+                            <option value="23">Hawk CrossdRed</option>
+
+                            <option value="24">Green Weis</option>
+                            <option value="25">Red Weis</option>
+                            <option value="26">Weis CrossdGreen</option>
+                            <option value="27">Weis CrossdRed</option>
+
+                            
+                            <option value="30"> Zlema 5 Up </option>
+                            <option value="31"> Super 5 Up</option>
+                            <option value="32"> Stochastic 5 Up </option>
+                            <option value="33"> Vigor 5 Up </option>
+                            <option value="34"> Klinger 5 Up </option>
+                            <option value="35"> DiDi 5 Up </option>
+                            <option value="36"> Schaff 5 Up </option>
+                            <option value="37"> MACD 5 Up </option>
+                            <option value="38"> Force 5 Up </option>
+                            <option value="39"> Hawk 5 Up </option>
+                            <option value="40"> Weis 5 Up </option>
+                            <option value="41"> RSI 5 Crossed </option> 
+                            
+                          </select>
+                    </div>
+
+                    <div class="col-sm-2">
+                        <button onclick='indBuyList()'  >Buy Filter</button>
+                        <br/> <button onclick=' filterMultipleIndc(1,-1) ' >Zlema</button>
+                        <br/> <button onclick='filterMultipleIndc(4,-1)' >Super</button>
+                        <br/> <button onclick='filterMultipleIndc(16,-1)' >Stoch</button>
+                        <br/> <button onclick='filterMultipleIndc(22,26)' >WeHawk Cross</button>
+                        <br/> <button onclick='filterMultipleIndc(20,24)' >WeHawk Green</button>
+                        <br/> <button onclick='filterMultipleIndc(10,-1)' >Vigor</button>
+                        <br/> <button onclick='filterMultipleIndc(9,-1)' >Force</button>
+                    </div>
+
+                    <div class="col-sm-2">
+                        <input type="checkbox" value="60" class="up-indc" > Zlema Up  </input> <br/>
+                        <input type="checkbox" value="61" class="up-indc" > Stoch Up  </input> <br/>
+                        <input type="checkbox" value="62" class="up-indc" > Vigor Up  </input> <br/>
+                        <input type="checkbox" value="63" class="up-indc" > Weis Up  </input> <br/>
+                        <input type="checkbox" value="64" class="up-indc" > Hawk Up  </input> <br/>
+                        <input type="checkbox" value="65" class="up-indc" > Force Up  </input> <br/>
+                        
+                         
+                    </div>
+                    <div class="col-sm-2">
+                        <button onclick="showGridd(true)" >Show Grid</button><br/>
+                        <button onclick="showGridd(false)" >Hide Grid</button>
+                    </div>
+
+                </div>
+                
+                
+                
+
+                <div class="makebox" style="margin-top: 40px;"> 
+                    <div class="row"  >
+                        <div class="col-sm-2">Final Number:</div>
+                        <div id="pos-final" class="col-sm-1 greenn" >56</div>
+                        <div id="neg-final" class="col-sm-1 rednn">222</div>
+                    </div>
+                    <div class="row"  >
+                        <div class="col-sm-2" style="color: goldenrod;">Y-Final Number:</div>
+                        <div id="pos-yfinal" class="col-sm-1 greenn" >56</div>
+                        <div id="neg-yfinal" class="col-sm-1 rednn">222</div>
+                    </div>
+                </div>
+                
+            </div>
+         </div> 
+    </body>
+
+    <script>
+
+        function showGridd(b){
+            stl = "none"
+            if (b){
+                stl = "block"
+            } 
+            els = document.getElementsByClassName("smallGrid")
+            for (e of els){
+                e.style.display = stl
+            }
+        }
+         
+        function filterMultipleIndc(a,b){
+            els = document.getElementsByClassName("up-indc");
+            arr = [];
+            if (a>0){
+                arr.push(a+"")
+            }
+            if (b>0){
+                arr.push(b+"")
+            }
+            for (e of els){
+                if (e.checked){
+                    arr.push(e.value);
+                }
+            }
+
+            Blink.msg("indBuyList",arr)
+
+        }
+        function inGrid(id,h){
+            id = b64_to_utf8(id);
+            el = document.querySelector(`#${id} .smallGrid`);
+            el.innerHTML = b64_to_utf8(h);
+        }
+        function convertNumToLabel(num){
+            if (num == 0){
+                return "tdBgN"
+            }else if(num==1){
+                return "tdBgG"
+            }else if(num==2){
+                return "tdBgLG"
+            }else if(num==-1){
+                return "tdBgR"
+            }else if(num==-2){
+                return "tdBgLR"
+            } 
+        }
+
+        function drawDailyStatus(id,today,yesterday,yesterday2){
+        // console.log("zzz" + today);
+        // console.log("zzz" + yesterday);
+        id = b64_to_utf8(id);
+        names = ["ZlemaLong","ZlemaMed","Zlema","Super","Stoch","Vigor","Mac","Force","Chalkin","DiDi","Schaff","klinger","Hawk","Weis","Know","CCI","Volume","RSI"]
+        el  = document.querySelector(`#${id} .d-status`);
+        text = "<tr>"
+        stl = " border: 2px solid white; "
+        for (var i=0;i<today.length;i++){
+            if (i == 2 || i==4 || i==5 || i==7 || i==12 || i==13){
+                text += `<td style="${stl}" title="${names[i]}" class="tdElem  ${convertNumToLabel(today[i])}">   </td>`
+            }else{
+                text += `<td title="${names[i]}" class="tdElem  ${convertNumToLabel(today[i])}">   </td>`
+            }
+            
+        }
+        text += "</tr>"
+
+        text += "<tr>"
+        for (var i=0;i<yesterday.length;i++){
+             
+            text += `<td title="${names[i]}"  class="tdElem  ${convertNumToLabel(yesterday[i])}"> </td>`
+        }
+        text += "</tr>"
+
+
+        text += "<tr>"
+        for (var i=0;i<yesterday2.length;i++){
+            text += `<td title="${names[i]}"  class="tdElem  ${convertNumToLabel(yesterday2[i])}"> </td>`
+        }
+        text += "</tr>"
+        
+        
+        el.innerHTML = text
+
+    }
+
+        Number.prototype.format = function (n, x) {
+            var re = '\\d(?=(\\d{' + (x || 3) + '})+' + (n > 0 ? '\\.' : '$') + ')';
+            return this.toFixed(Math.max(0, ~~n)).replace(new RegExp(re, 'g'), '$&,');
+        }; 
+    </script>
+
+
+    <script>
+        function indBuyList(){
+            var selected = [];
+            for (var option of document.getElementById('indBuyList').options)
+            {
+                if (option.selected) {
+                    selected.push(option.value);
+                }
+            }
+            // alert(selected);
+            Blink.msg("indBuyList",selected)
+        }
+        function showFavs(){
+            Blink.msg("showFavs","")
+        }
+        function showGreaterThan(){
+            num = parseInt(document.getElementById("percFilter").value)
+            Blink.msg("greaterThan",num)
+        }
+        function showLowerThan(){
+            num = parseInt(document.getElementById("percFilter").value)
+            Blink.msg("lowerThan",num)
+        }
+        function alertQ(volBoy,volSell,priceBuy,priceSell){
+            alert(`${volSell.format(0, 3, '.', ',')},${priceSell}$ \t\t${priceBuy}$ ,${volBoy.format(0, 3, '.', ',')}`)
+        }
+        function showQ(name){
+            Blink.msg("showq",name)
+        }
+        function addToFav(name){
+            Blink.msg("addToFav",name)
+        }
+        function remFav(name){
+            Blink.msg("remFav",name)
+        }
+        function findUptrends(){
+            num = document.getElementById("uptrenddays").value;
+            Blink.msg("uptrend",num);
+        }
+        function remSpace(n){
+            return n.toString().replace(/\s/g,'');
+        }
+        function nemadsearch(o){
+            removeDontShow();
+            Array.from(document.querySelectorAll('div.mybox')).forEach(function(el) { 
+                if (!el.getAttribute("id").includes(o.value)){
+                    el.classList.add("dontShow")
+                }
+                 
+            });
+        }
+        function onlyNemads(nemads){
+            removeDontShow();
+            nemads = nemads.map(remSpace);
+            console.log(nemads);
+            Array.from(document.querySelectorAll('div.mybox')).forEach(function(el) { 
+                id = el.getAttribute("id");
+                if (!nemads.includes(id)){
+                    el.classList.add("dontShow")
+                }
+                 
+            });
+        }
+
+        function showBasicStatus(posFinal,posYfinal,negFinal,negYfinal){
+            document.getElementById("pos-final").innerHTML = posFinal
+            document.getElementById("neg-final").innerHTML = negFinal
+            document.getElementById("pos-yfinal").innerHTML = posYfinal
+            document.getElementById("neg-yfinal").innerHTML = negYfinal
+        }
+
+
+
+        groups = [1,2,3,4]
+        function groupChange(num,o){
+            if(!o.checked){
+                groups.splice(groups.indexOf(num),1)
+            }else{
+                groups.push(num)
+            }
+            showByGroup()
+        }
+        function removeDontShow(){
+            Array.from(document.querySelectorAll('div.dontShow')).forEach(function(el) { 
+                el.classList.remove('dontShow');
+            });
+        }
+
+        function showByGroup(){
+            removeDontShow();
+            Array.from(document.querySelectorAll('input.group')).forEach(function(el) { 
+                if (!groups.includes(parseInt(el.value))){
+                    el.parentNode.classList.add("dontShow")
+                }
+                 
+            });
+
+        }
+
+        function showPositives(){
+            removeDontShow();
+            Array.from(document.querySelectorAll('div.mybox')).forEach(function(el) { 
+                id = el.getAttribute("id");
+                last = parseInt( document.querySelector(`#${id} .rlast`).value)
+                final = parseInt( document.querySelector(`#${id} .rfinal`).value)
+                yfinal = parseInt( document.querySelector(`#${id} .yfinal`).value)
+                if (!(last >= yfinal)){
+                    el.classList.add("dontShow")
+                }
+                 
+            });
+        }
+        function showNegtaives(){
+            removeDontShow();
+            Array.from(document.querySelectorAll('div.mybox')).forEach(function(el) { 
+                id = el.getAttribute("id");
+                last = parseInt( document.querySelector(`#${id} .rlast`).value)
+                final = parseInt( document.querySelector(`#${id} .rfinal`).value)
+                yfinal = parseInt( document.querySelector(`#${id} .yfinal`).value)
+                if (!(last <= yfinal)){
+                    el.classList.add("dontShow")
+                }
+                 
+            });
+        }
+        function showFinalPostive(){
+            removeDontShow();
+            Array.from(document.querySelectorAll('div.mybox')).forEach(function(el) { 
+                id = el.getAttribute("id");
+                last = parseInt( document.querySelector(`#${id} .rlast`).value)
+                final = parseInt( document.querySelector(`#${id} .rfinal`).value)
+                yfinal = parseInt( document.querySelector(`#${id} .yfinal`).value)
+                if (!(last >= final)){
+                    el.classList.add("dontShow")
+                }
+                 
+            });
+        }
+        function showFinalNegatives(){
+            removeDontShow();
+            Array.from(document.querySelectorAll('div.mybox')).forEach(function(el) { 
+                id = el.getAttribute("id");
+                last = parseInt( document.querySelector(`#${id} .rlast`).value)
+                final = parseInt( document.querySelector(`#${id} .rfinal`).value)
+                yfinal = parseInt( document.querySelector(`#${id} .yfinal`).value)
+                if (!(last <= final)){
+                    el.classList.add("dontShow")
+                }
+                 
+            });
+        }
+
+
+    document.addEventListener("keydown", keyDownTextField, false);
+
+    function keyDownTextField(e) {
+        var keyCode = e.keyCode;
+        if(keyCode== ("W").charCodeAt(0)) {
+            Blink.msg("devs", ""); 
+        }else if (keyCode == 8 || keyCode==13){
+            Blink.msg("loadData", ""); 
+        } 
+    }
+        function appendToBody(data){
+            data = b64_to_utf8(data);
+            document.getElementById("nemads").insertAdjacentHTML('beforeend',data)
+        }
+        function showDetail(o){
+            Blink.msg("showDetail",o.textContent)
+        }
+        function givePercentSigned(num, base) {
+        if (num > base) {
+            return -1 * Math.trunc((base - num) / base * 10000) / 100
+        } else if (base > num) {
+            return Math.trunc((num - base) / base * 10000) / 100
+        } else {
+            return 0
+        }
+    }
+    function decoratePriceChange(pc) {
+        if (pc > 0) {
+            return "<span class='badge risePrice ' >" + pc + "%</span>"
+        } else if (pc < 0) {
+            return '<span class="badge fallPrice ">' + pc + "%</span>"
+        }
+
+        return "<span>(" + pc + ")</span>"
+    }
+
+    function rsiFilter(type,below){
+        num = 33;
+        if(below){
+            num = parseInt( document.getElementById("rsiBelValue").value) 
+        }else{
+            num = parseInt(  document.getElementById("rsiAboValue").value) 
+        }
+
+        Blink.msg("rsi-mg",[num,type,below])
+    }
+
+    
+
+    function removeColors(el){
+        el.classList.remove('greenn');
+        el.classList.remove('rednn');
+        el.classList.remove('graynn');
+    }
+    function greenColor(el){
+        el.classList.add("greenn")
+    }
+    function redColor(el){
+        el.classList.add("rednn")
+    }
+    function grayColor(el){
+        
+        el.classList.add("graynn")
+    }
+
+
+
+    function alignData3(id,name,last,final,min,max,rsid,rsi5,rsi1, atxd,atx5,atx1){ 
+        name = b64_to_utf8(name);
+        id = name;
+        alignData(id,name,last,final,min,max);
+        el = document.querySelector(`#${id} .rsi-d-v`);
+        el.innerHTML = rsid.toFixed(1);
+        removeColors(el);
+        if(rsid>50){
+            greenColor(el);
+        }else if(rsid>33){
+            grayColor(el);
+        }else{
+            redColor(el);
+        }
+        el = document.querySelector(`#${id} .rsi-5-v`);
+        el.innerHTML = rsi5.toFixed(1);
+        removeColors(el);
+        if(rsi5>50){
+            greenColor(el);
+        }else if(rsi5>33){
+            grayColor(el);
+        }else{
+            redColor(el);
+        }
+        el = document.querySelector(`#${id} .rsi-1-v`);
+        el.innerHTML = rsi1.toFixed(1);
+        removeColors(el);
+        if(rsi1>50){
+            greenColor(el);
+        }else if(rsi1>33){
+            grayColor(el);
+        }else{
+            redColor(el);
+        } 
+
+        el = document.querySelector(`#${id} .atx-d-v`);
+        el.innerHTML = atxd.toFixed(1); 
+        removeColors(el);
+        if(atxd>30){
+            greenColor(el);
+        }else{
+            redColor(el);
+        }
+
+
+        el = document.querySelector(`#${id} .atx-5-v`);
+        el.innerHTML = atx5.toFixed(1); 
+        removeColors(el);
+        if(atx5>30){
+            greenColor(el);
+        }else{
+            redColor(el);
+        }
+
+
+
+        el = document.querySelector(`#${id} .atx-1-v`);
+        el.innerHTML = atx1.toFixed(1); 
+        removeColors(el);
+        if(atx1>30){
+            greenColor(el);
+        }else{
+            redColor(el);
+        } 
+
+    } 
+
+
+
+
+    function alignData2(id,name,last,final,min,max,rsid,rsi5,rsi1,macd,mac5,mac1, macdcr,mac5cr,mac1cr, macdab,mac5ab,mac1ab,atrd,atr5,atr1,atxd,atx5,atx1){ 
+        alignData(id,name,last,final,min,max);
+        el = document.querySelector(`#${id} .rsi-d-v`);
+        el.innerHTML = rsid.toFixed(1);
+        removeColors(el);
+        if(rsid>50){
+            greenColor(el);
+        }else if(rsid>33){
+            grayColor(el);
+        }else{
+            redColor(el);
+        }
+        el = document.querySelector(`#${id} .rsi-5-v`);
+        el.innerHTML = rsi5.toFixed(1);
+        removeColors(el);
+        if(rsi5>50){
+            greenColor(el);
+        }else if(rsi5>33){
+            grayColor(el);
+        }else{
+            redColor(el);
+        }
+        el = document.querySelector(`#${id} .rsi-1-v`);
+        el.innerHTML = rsi1.toFixed(1);
+        removeColors(el);
+        if(rsi1>50){
+            greenColor(el);
+        }else if(rsi1>33){
+            grayColor(el);
+        }else{
+            redColor(el);
+        }
+
+
+
+        el = document.querySelector(`#${id} .mac-d-v`);
+        el.innerHTML = macd.toFixed(1); 
+        removeColors(el);
+        if(macd>0){
+            greenColor(el);
+        }else{
+            redColor(el);
+        }
+
+        el = document.querySelector(`#${id} .mac-5-v`);
+        el.innerHTML = mac5.toFixed(1); 
+        removeColors(el);
+        if(mac5>0){
+            greenColor(el);
+        }else{
+            redColor(el);
+        }
+        el = document.querySelector(`#${id} .mac-1-v`);
+        el.innerHTML = mac1.toFixed(1); 
+        removeColors(el);
+        if(mac1>0){
+            greenColor(el);
+        }else{
+            redColor(el);
+        }
+
+        mdcr = document.querySelector(`#${id} .m-d-cr`)
+        removeColors(mdcr);
+        if (macdcr){
+            greenColor(mdcr);
+        }else{
+            redColor(mdcr);
+        }
+        m5cr = document.querySelector(`#${id} .m-5-cr`)
+        removeColors(m5cr)
+        if (mac5cr){
+            greenColor(m5cr);
+        }else{
+            redColor(m5cr);
+        }
+        m1cr = document.querySelector(`#${id} .m-1-cr`)
+        removeColors(m1cr)
+        if (mac1cr){
+            greenColor(m1cr);
+        }else{
+            redColor(m1cr);
+        }
+        mdab = document.querySelector(`#${id} .m-d-ab`)
+        removeColors(mdab)
+        if (macdab){
+            greenColor(mdab);
+        }else{
+            redColor(mdab);
+        }
+        m5ab = document.querySelector(`#${id} .m-5-ab`)
+        removeColors(m5ab)
+        if (mac5ab){
+            greenColor(m5ab);
+        }else{
+            redColor(m5ab);
+        }
+        m1ab = document.querySelector(`#${id} .m-1-ab`)
+        removeColors(m1ab)
+        if (mac1ab){
+            greenColor(m1ab);
+        }else{
+            redColor(m1ab);
+        }
+
+        el = document.querySelector(`#${id} .atr-d-v`);
+        el.innerHTML = atrd.toFixed(1); 
+        removeColors(el);
+        if(atrd>30){
+            greenColor(el);
+        }else{
+            redColor(el);
+        }
+        el = document.querySelector(`#${id} .atr-5-v`);
+        el.innerHTML = atr5.toFixed(1); 
+        removeColors(el);
+        if(atr5>30){
+            greenColor(el);
+        }else{
+            redColor(el);
+        }
+        el = document.querySelector(`#${id} .atr-1-v`);
+        el.innerHTML = atr1.toFixed(1); 
+        removeColors(el);
+        if(atr1>30){
+            greenColor(el);
+        }else{
+            redColor(el);
+        }
+
+
+        el = document.querySelector(`#${id} .atx-d-v`);
+        el.innerHTML = atxd.toFixed(1); 
+        removeColors(el);
+        if(atxd>30){
+            greenColor(el);
+        }else{
+            redColor(el);
+        }
+
+
+        el = document.querySelector(`#${id} .atx-5-v`);
+        el.innerHTML = atx5.toFixed(1); 
+        removeColors(el);
+        if(atx5>30){
+            greenColor(el);
+        }else{
+            redColor(el);
+        }
+
+
+
+        el = document.querySelector(`#${id} .atx-1-v`);
+        el.innerHTML = atx1.toFixed(1); 
+        removeColors(el);
+        if(atx1>30){
+            greenColor(el);
+        }else{
+            redColor(el);
+        } 
+
+    } 
+
+    
+        function alignData(id,name,last,final,min,max){ 
+            realMin = parseInt( document.querySelector(`#${id} .realMin`).value)
+            // console.log(1)
+            realMax = parseInt( document.querySelector(`#${id} .realMax`).value)
+            // console.log(2)
+            yfinal = parseInt( document.querySelector(`#${id} .yfinal`).value)
+            // console.log(3)
+            first = parseInt( document.querySelector(`#${id} .first`).value)
+            // console.log(4)
+            rng = realMax-realMin;
+            pxLast = ((last-realMin)*500/rng) ;
+            pxFinal = ((final-realMin)*500/rng);  
+            pxMin = ((min-realMin)*500/rng) ;
+            pxMax = ((max-realMin)*500/rng)  ;
+            pxFirst = ((first-realMin)*500/rng)  ;
+
+            document.querySelector(`#${id} .lastp`).style.left =`${pxLast}px`;
+            document.querySelector(`#${id} .finalp`).style.left =`${pxFinal}px`;
+            document.querySelector(`#${id} .mFirst`).style.left =`${pxFirst}px`;
+            document.querySelector(`#${id} .range`).style.left =`${pxMin}px`;
+            document.querySelector(`#${id} .range`).style.width =`${pxMax-pxMin}px`; 
+            document.querySelector(`#${id} .darsad-last`).innerHTML = decoratePriceChange(givePercentSigned(last,yfinal));
+            document.querySelector(`#${id} .darsad-final`).innerHTML = decoratePriceChange(givePercentSigned(final,yfinal));
+            document.querySelector(`#${id} .rlast`).value = last;
+            document.querySelector(`#${id} .rfinal`).value = final;
+
+        }
+        //  alignData("khavar","khavar" , 2371,2388,2371,2488) 
+        // alignData("بخاور","khavar" , 120,160,150,110,180,100,200) 
+
+        document.addEventListener("keydown", keyDownTextField, false);
+        function keyDownTextField(e) {
+        var keyCode = e.keyCode;
+        if(keyCode== ("S").charCodeAt(0)) {
+            Blink.msg("upStats", "");
+             
+        }else if ((keyCode== ("A").charCodeAt(0))){
+            
+
+            Blink.msg("upOverall", "");
+        }
+    }
+
+    function updateNewThings(){
+        Blink.msg("upOverall", "");
+    }
+    function b64_to_utf8(str) {
+        return decodeURIComponent(escape(window.atob(str)));
+    }
+    </script>
+</html>

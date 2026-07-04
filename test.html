@@ -1,0 +1,2216 @@
+<html style="background-color: black;">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.12.1.min.js"></script>
+    <script>
+        function changeBackColor(){
+            document.body.style.background = 'black';
+            
+        }
+    </script>
+    <style>
+        .bord{
+            text-decoration: underline;
+        }
+        .mybold {
+            font-weight: bold;
+        }
+
+        .Danger {
+            background-color: rgba(225, 19, 19, 0.3);
+        }
+
+        .Success {
+            background-color: rgba(0, 255, 0, .3);
+        }
+
+        .risePrice {
+            color: rgba(15, 176, 15, 0.8)
+        }
+
+        .fallPrice {
+            color: rgba(236, 37, 37, 0.8);
+        }
+        .tdElem{
+                border: 1px solid black; 
+                margin: 2px;
+                min-width: 15px;
+                max-width: 15px;
+            }
+            .tdBgG{
+                background-color: green;
+            }
+
+            .tdBgR{
+                background-color: red;
+            }
+            .tdBgN{
+                background-color: gray;
+            }
+            .tdBgLR{
+                background-color: rgb(233, 127, 82);
+            }
+
+            .tdBgLG{
+                background-color: rgb(54, 208, 110);
+            }
+            
+    </style>
+    
+    <script>
+        function vchanged(el) {
+                console.log("adding class")
+                el.classList.add("bord");
+                window.setTimeout(function(){
+                    el.classList.remove("bord");
+                }, 600); 
+            }
+    </script>
+
+    
+</head>
+
+<body style="padding-top: 20px; background-color: black;">
+    <h3 style="color: white;" onclick="changeBackColor()" class="text-center" dir="rtl"> <span style="color: greenyellow;" id="shortname">سسس</span> - <span id="fullName"></span> - <span id="bgroup"></span> - <span id="cgroup">- <span id="ddate"></span> </h3>
+    <hr />
+    <div class="container">
+        <div style="padding-top: 10px;" class="row">
+            <input id="hourRange" name="hourRange" type="range" min="510" max="780" value="515" />
+        </div>
+        <div style="padding-top: 10px;" class="row">
+            <input id="secRange" name="secRange" type="range" min="-60" max="60" value="0" />
+        </div>
+        <strong>
+            <p style="padding-left: 50px;font-size: large; color: white;" class="" > 
+                <span id="sec" ></span>
+                </p>
+        </strong>
+        <p><span style="font-size: large; color: cornsilk;margin-left: 20px;font-family: 'Courier New', Courier, monospace ;" id="last">1234</span></p>
+
+
+    </div>
+
+    <div class="containter">
+        <div class="row">
+            <div class="col-sm-6">
+                <table class="table table-condensed" style=" font-family: 'Courier New', Courier, monospace ; color: white;"  >
+                    <thead>
+                        <tr>
+
+                            <th class="Danger">No. Sell</th>
+                            <th class="Danger">Vol. Sell</th>
+                            <th class="Danger">Price Sell</th>
+
+                            <th>Diff</th>
+                            <th class="Success">Price. Buy</th>
+                            <th class="Success">Vol. Buy</th>
+                            <th class="Success">No. Buy</th>
+
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="rr1">
+                            <td  onchange="vchanged(this)" class="Danger" id="sell1_nom">0</td>
+                            <td class="Danger" id="sell1_vol">0</td>
+                            <td class="Danger mybold " id="sell1_price">0</td>
+
+                            <td class=" mybold " id="bs1_diff">0</td>
+
+                            <td class="Success mybold " id="buy1_price">0</td>
+                            <td class="Success" id="buy1_vol">0</td>
+                            <td class="Success" id="buy1_nom">0</td>
+                        </tr>
+                        <tr id="rr2">
+                            <td class="Danger" id="sell2_nom">0</td>
+                            <td class="Danger" id="sell2_vol">0</td>
+                            <td class="Danger mybold " id="sell2_price">0</td>
+
+                            <td class=" mybold " id="bs2_diff">0</td>
+
+
+                            <td class="Success mybold " id="buy2_price">0</td>
+                            <td class="Success" id="buy2_vol">0</td>
+                            <td class="Success" id="buy2_nom">0</td>
+                        </tr>
+                        <tr id="rr3">
+                            <td class="Danger" id="sell3_nom">0</td>
+                            <td class="Danger" id="sell3_vol">0</td>
+                            <td class="Danger mybold " id="sell3_price">0</td>
+
+                            <td class=" mybold " id="bs3_diff">0</td>
+
+
+                            <td class="Success mybold " id="buy3_price">0</td>
+                            <td class="Success" id="buy3_vol">0</td>
+                            <td class="Success" id="buy3_nom">0</td>
+                        </tr>
+                        <tr id="rr4">
+                            <td class="Danger" id="sell4_nom">0</td>
+                            <td class="Danger" id="sell4_vol">0</td>
+                            <td class="Danger mybold " id="sell4_price">0</td>
+
+                            <td class=" mybold " id="bs4_diff">0</td>
+
+
+                            <td class="Success mybold " id="buy4_price">0</td>
+                            <td class="Success" id="buy4_vol">0</td>
+                            <td class="Success" id="buy4_nom">0</td>
+                        </tr>
+                        <tr id="rr5">
+                            <td class="Danger" id="sell5_nom">0</td>
+                            <td class="Danger" id="sell5_vol">0</td>
+                            <td class="Danger mybold " id="sell5_price">0</td>
+
+                            <td class=" mybold " id="bs5_diff">0</td>
+
+
+                            <td class="Success mybold " id="buy5_price">0</td>
+                            <td class="Success" id="buy5_vol">0</td>
+                            <td class="Success" id="buy5_nom">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-sm-6">
+                <div id='myDiv'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-2" style="margin-top: -230px;">
+
+                <p  style="font-family: 'Courier New', Courier, monospace ;" class="mybold">Range:  <span  style="color: white;" id="low"> 11</span>  <span  style="color: white;" id="high">22 </span> </p>
+                <p style="font-family: 'Courier New', Courier, monospace ;"  class="mybold">Allowed:  <span  style="color: white;" id="lowest"> 11</span> , <span  style="color: white;" id="highest">22 </span> </p>
+            
+            </div>
+            <div style="border-left: 1px solid black;margin-top: -230px;margin-left: 200px;" class="col-sm-2 text-center">
+               
+                <p  style="font-family: 'Courier New', Courier, monospace ;" class="mybold">Final: <span    style="font-size: large; color: white; background-color: blue;"
+                        id="final">1234</span> </p>
+                <p  style="font-family: 'Courier New', Courier, monospace ;" class="mybold">Yesterday: <span    style="font-size: large; color: yellow; background-color: black;"
+                        id="yfinal">1234</span> </p>
+                <p  style="font-family: 'Courier New', Courier, monospace ;" class="mybold">First: <span style="color: white;"  id="first">1234</span> </p>
+            </div>
+            
+            <div class="col-sm-2  text-center" style="margin-top: -230px;margin-left: 400px;">
+                <p style="font-family: 'Courier New', Courier, monospace ;"  class="mybold">Total: <span style="color: white;" id="total">1234</span> </p>
+                <p style="font-family: 'Courier New', Courier, monospace ;"  class="mybold">Volume: <span style="color: white;"  id="volume">1234</span> </p>
+                <p  style="font-family: 'Courier New', Courier, monospace ;" class="mybold">Value: <span style="color: white;"  id="valu">1234</span> </p>
+
+            </div>
+            
+        </div>
+         
+
+        <div class="row">
+            <div class="col-sm-6">
+                <div id='myDiv3'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div id='myDiv2'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <div id='myDiv23'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div id='myDiv22'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv100'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        
+        
+        <div class="row">
+            <div style="margin: 10px;" class="col-sm-12">
+                <div id='myDiv5'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div    class="col-sm-1">
+                <button id="showhidd" onclick='hideAll(["myDiv6-hawk","myDiv6-weis","myDiv6-rsi","myDiv6-macd","myDiv5-chalkin","myDiv5-AccDist","myDiv5-OBV","myDiv5-ADX","myDiv5-ATC","myDiv5-FRC","myDiv5-RVI","myDiv5-SCFF","myDiv5-ROV","myDiv5-DIDI","myDiv5-III","myDiv5-KOV","myDiv5-STCH","myDiv5-CCI" ])' >Hide All</button>
+            </div>
+           
+            <div    class="col-sm-1">
+                <button onclick='showHide(this,"myDiv6-rsi")' >RSI</button>
+            </div>
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv6-macd")'  >MACD</button>
+            </div>
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv5-chalkin")'  >Chalkin</button>
+            </div>
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv5-AccDist")'  >AccDist</button>
+            </div>
+            <div   class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv5-OBV")'  >OBV</button>
+            </div>
+            <div   class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv5-ADX")'  >ADX</button>
+            </div>
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv5-ATC")'  >ATR</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv5-FRC")'  >Force</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv5-RVI")'  >Vigor</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv5-SCFF")'  >Schaff</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv5-ROV")'  >Know</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv5-DIDI")'  >DiDI</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv5-III")'  >III</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv5-KOV")'  >Klinger</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv5-STCH")'  >Stochastics</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv5-CCI")'  >CCI</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button onclick='showHide(this,"myDiv6-hawk")' >Hawkeye</button>
+            </div>
+
+            <div    class="col-sm-1">
+                <button onclick='showHide(this,"myDiv6-weis")' >Weis Wave</button>
+            </div>
+        </div>
+
+
+        
+        <div class="row">
+            <div style="margin: 10px;" class="col-sm-12">
+                <div id='myDiv6-hawk'  >
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div style="margin: 10px;" class="col-sm-12">
+                <div id='myDiv6-weis'  >
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div style="margin: 10px;" class="col-sm-12">
+                <div id='myDiv5-STCH' >
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div style="margin: 10px;" class="col-sm-12">
+                <div id='myDiv5-RVI' >
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div style="margin: 10px;" class="col-sm-12">
+                <div id='myDiv5-DIDI' >
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div style="margin: 10px;" class="col-sm-12">
+                <div id='myDiv5-SCFF' >
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div style="margin: 10px;" class="col-sm-12">
+                <div id='myDiv5-KOV' >
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div style="margin: 10px;" class="col-sm-12">
+                <div id='myDiv5-FRC' >
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="row">
+            <div style="margin: 10px;" class="col-sm-12">
+                <div id='myDiv5-chalkin'  >
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv6-macd'  >
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv6-rsi'  >
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div style="margin: 10px;" class="col-sm-12">
+                <div id='myDiv5-CCI' >
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div style="margin: 10px;" class="col-sm-12">
+                <div id='myDiv5-ADX' >
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div style="margin: 10px;" class="col-sm-12">
+                <div id='myDiv5-ATC'  >
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div style="margin: 10px;" class="col-sm-12">
+                <div id='myDiv5-OBV'  >
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div style="margin: 10px;" class="col-sm-12">
+                <div id='myDiv5-AccDist'  >
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        
+        
+        
+       
+       
+        
+        <div class="row">
+            <div style="margin: 10px;" class="col-sm-12">
+                <div id='myDiv5-III' >
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        
+        
+        
+      
+        
+        
+        
+
+        <div class="row">
+            <div style="margin: 10px;" class="col-sm-12">
+                <div id='myDiv5-ROV' >
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        
+        
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv7-candle'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div    class="col-sm-1">
+                <button id="showhid1" onclick='hideAll(["myDiv7-rsi","myDiv7-hawk","myDiv7-weis","myDiv7-macd","myDiv7-chalkin","myDiv7-AccDist","myDiv7-obv","myDiv7-adx","myDiv7-atr","myDiv7-FRC","myDiv7-RVI","myDiv7-SCFF" ,"myDiv7-ROV" ,"myDiv7-DIDI" ,"myDiv7-III" ,"myDiv7-KOV","myDiv7-STCH","myDiv7-CCI" ])' >Hide All</button>
+            </div>
+            <div    class="col-sm-1">
+                <button onclick='showHide(this,"myDiv7-rsi")' >RSI</button>
+            </div>
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv7-macd")'  >MACD</button>
+            </div>
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv7-chalkin")'  >Chalkin</button>
+            </div>
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv7-AccDist")'  >AccDist</button>
+            </div>
+            <div   class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv7-obv")'  >OBV</button>
+            </div>
+            <div   class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv7-adx")'  >ADX</button>
+            </div>
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv7-atr")'  >ATR</button>
+            </div>
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv7-FRC")'  >Force</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv7-RVI")'  >Vigor</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv7-SCFF")'  >Schaff</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv7-ROV")'  >Know</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv7-DIDI")'  >DiDi</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv7-III")'  >III</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv7-KOV")'  >Klinger</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv7-STCH")'  >Stochastics</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv7-CCI")'  >CCI</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv7-hawk")'  >Hawkeye</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv7-weis")'  >Weise</button>
+            </div> 
+            
+        </div>
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv7-hawk'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv7-weis'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv7-STCH'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv7-RVI'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv7-DIDI'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+       
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv7-SCFF'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv7-KOV'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv7-FRC'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv7-chalkin'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv7-macd'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv7-rsi'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv7-CCI'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv7-adx'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv7-atr'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+       
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv7-obv'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv7-AccDist'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+       
+        
+       
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv7-III'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        
+      
+        
+        
+        
+        <div class="row" >
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv7-ROV'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>        
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv8-candle'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <table style="margin-left: 30px;" id="smallGrid">
+
+            </table>
+        </div>
+
+        <div class="row">
+            <div    class="col-sm-1">
+                <button id="showhid5" onclick='hideAll(["myDiv8-rsi","myDiv8-macd","myDiv8-chalkin","myDiv8-AccDist","myDiv8-obv","myDiv8-adx","myDiv8-atr","myDiv8-FRC","myDiv8-RVI", "myDiv8-SCFF", "myDiv8-ROV", "myDiv8-DIDI", "myDiv8-III", "myDiv8-KOV", "myDiv8-STCH", "myDiv8-CCI", "myDiv8-hawk", "myDiv8-weis" ])' >Hide All</button>
+            </div>
+            <div    class="col-sm-1">
+                <button onclick='showHide(this,"myDiv8-rsi")' >RSI</button>
+            </div>
+            
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv8-macd")'  >MACD</button>
+            </div>
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv8-chalkin")'  >Chalkin</button>
+            </div>
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv8-AccDist")'  >AccDist</button>
+            </div>
+            <div   class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv8-obv")'  >OBV</button>
+            </div>
+            <div   class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv8-adx")'  >ADX</button>
+            </div>
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv8-atr")'  >ATR</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv8-FRC")'  >Force</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv8-RVI")'  >Vigor</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv8-SCFF")'  >Schaff</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv8-ROV")'  >Know</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv8-DIDI")'  >DiDi</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv8-III")'  >III</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv8-KOV")'  >Klinger</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv8-STCH")'  >Stochastic</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button  onclick='showHide(this,"myDiv8-CCI")'  >CCI</button>
+            </div> 
+            <div    class="col-sm-1">
+                <button onclick='showHide(this,"myDiv8-hawk")' >Hawkeye</button>
+            </div>
+            <div    class="col-sm-1">
+                <button onclick='showHide(this,"myDiv8-weis")' >Weis Wave</button>
+            </div>
+        </div>
+
+
+        
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv8-hawk'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv8-weis'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv8-STCH'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv8-RVI'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv8-DIDI'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv8-SCFF'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv8-KOV'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv8-FRC'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv8-chalkin'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+       
+        
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv8-macd'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv8-rsi'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv8-CCI'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv8-adx'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv8-atr'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv8-obv'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv8-AccDist'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+       
+
+        
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv8-III'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+       
+
+        <div class="row">
+            <div style="margin: 10px;"  class="col-sm-12">
+                <div id='myDiv8-ROV'>
+                    <!-- Plotly chart will be drawn inside this DIV -->
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="row">
+            <div class="col-sm-1"> 
+            </div>
+            <div class="col-sm-10">
+                <table  id="historyt" class="table table-condensed mybold" style=" font-family: 'Courier New', Courier, monospace ; color: white; margin: 20px;"  >
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Last</th>
+                            <th>Final</th>
+                            <th>First</th>
+                            <th>Yesterday</th>
+                            <th>Lowest</th>
+                            <th>Higest</th>
+                            <th>Volume</th>
+                            <th>Show</th> 
+                            
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>11</td>
+                            <td>11</td>
+                            <td>11</td>
+                            <td>11</td>
+                            <td>11</td>
+                            <td>11</td>
+                            <td>11</td>
+                            <td>11</td>
+                            <td>11</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-sm-1"> 
+            </div>
+        </div>
+    </div>
+
+
+
+</body>
+<script>
+
+    function inGrid(h){
+        el = document.getElementById("smallGrid")
+        el.innerHTML = h
+    }
+    function showHide(a,b){
+        var x=document.getElementById(b).parentElement.parentElement;
+        if (x==null) return;
+
+        if (x.style.display == "none"){
+            x.style.display = "block"
+        }else{
+            x.style.display = "none"
+        }
+    }
+    function hideAll(ls){
+        for (var i=0;i<ls.length;i++){
+            showHide(null,ls[i])
+
+        }
+        
+        
+    }
+    Number.prototype.format = function (n, x) {
+        var re = '\\d(?=(\\d{' + (x || 3) + '})+' + (n > 0 ? '\\.' : '$') + ')';
+        return this.toFixed(Math.max(0, ~~n)).replace(new RegExp(re, 'g'), '$&,');
+    }; 
+</script>
+
+<script>
+    function historyTable(dates,lasts,finals,firsts,yfinals,lowests,highests,volumes){
+        var days = ['یکشنبه', 'دوشنبه', 'سه شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه'];
+
+        for(var i=0;i<dates.length;i++){
+            var x=document.getElementById('historyt').insertRow(1);
+            var c0=x.insertCell(0);
+            var c1=x.insertCell(1);
+            var c2=x.insertCell(2);
+            var c3=x.insertCell(3);
+            var c4=x.insertCell(4);
+            var c5=x.insertCell(5);
+            var c6=x.insertCell(6);
+            var c7=x.insertCell(7);
+            var c8=x.insertCell(8);
+
+            rdt = dates[i].toString();
+            rdt = `${rdt[0]}${rdt[1]}${rdt[2]}${rdt[3]}-${rdt[4]}${rdt[5]}-${rdt[6]}${rdt[7]}`;
+            mt = rdt;
+            stl="";
+            if (rdt == ddate){
+                stl= "style='background-color:green;'";
+            }
+            rdt = new Date(rdt);
+            dayName = days[rdt.getDay()];
+             
+            c0.innerHTML = "<p " + stl+">"+mt + " (" +dayName +")</p>"
+            c1.innerHTML = lasts[i].format(0, 3, '.', ',') +" $ " + decoratePriceChange(givePercentSigned(lasts[i],yfinals[i]));
+            c2.innerHTML = finals[i].format(0, 3, '.', ',')+" $ " + decoratePriceChange(givePercentSigned(finals[i],yfinals[i]));
+            c3.innerHTML = firsts[i].format(0, 3, '.', ',')+" $ " + decoratePriceChange(givePercentSigned(firsts[i],yfinals[i]));
+            c4.innerHTML = yfinals[i].format(0, 3, '.', ',')+" $ ";
+            c5.innerHTML = lowests[i].format(0, 3, '.', ',')+" $ " + decoratePriceChange(givePercentSigned(lowests[i],yfinals[i]));
+            c6.innerHTML = highests[i].format(0, 3, '.', ',')+" $ " + decoratePriceChange(givePercentSigned(highests[i],yfinals[i]));
+            c7.innerHTML = volumes[i].format(0, 3, '.', ',');
+            
+            cod = "Blink.msg(\"reNewLoad\", [\""+shortname+"\",\""+dates[i]+"\"]);"
+            
+            c8.innerHTML = "<button onclick='"+ cod +"' class='Success' >Details</button>"
+        }
+    }
+</script>
+
+
+
+<script>
+
+function plotHistory2(xArr, startArr, closeArr, highArr, lowArr, vols, zlema,zlema2,zlema3,supertrend,supertrendb,div,size,conv) {
+        nx = xArr
+        if(conv){
+            nx = xArr.map(conDt)
+        } 
+         
+        // theChand1Key = []
+        // theChand1Val = []
+        // theChand2Key = []
+        // theChand2Val = []
+
+        superUpx = []        
+        superUpy = []        
+        superDownx = []
+        superDowny = []
+
+        for (var i=0;i<nx.length;i++){
+            if(supertrendb[i]){
+                superUpx.push(nx[i])
+                superUpy.push(supertrend[i])
+            }else{
+                superDownx.push(nx[i])
+                superDowny.push(supertrend[i])
+            }
+        }
+
+        // for (var i=1;i<nx.length;i++){
+        //     if (chandelier1[i]){
+        //         theChand1Key.push( nx[i] )
+        //         theChand1Val.push( lowArr[i] - 10 )
+        //     }
+        //     if(chandelier2[i] ){
+        //         theChand2Key.push( nx[i] )
+        //         theChand2Val.push( highArr[i] + 10 )
+        //     }
+        // }
+
+        var trace1 = { 
+        x: nx,
+
+        close: closeArr,
+
+        decreasing: { line: { color: '#7F7F7F' } },
+
+        high: highArr,
+
+        increasing: { line: { color: '#17BECF' } },
+
+        line: { color: 'rgba(31,119,180,1)' },
+
+        low: lowArr,
+
+        open: startArr,
+
+        type: 'candlestick',
+        xaxis: 'x',
+        yaxis: 'y'
+        };
+
+        var zlema_line = {
+            x: nx,
+            y: zlema,
+            mode: 'lines',
+            
+            line: {
+                color: 'black',
+                width:2
+            }
+        };
+        var zlema_line2 = {
+            x: nx,
+            y: zlema2,
+            mode: 'lines',
+            
+            line: {
+                color: 'blue',
+                width:2
+            }
+        };
+
+        var zlema_line3 = {
+            x: nx,
+            y: zlema3,
+            mode: 'lines',
+            
+            line: {
+                color: 'purple',
+                width:2
+            }
+        };
+        
+
+            var supertrend_line = {
+            x: nx,
+            y: supertrend,
+            mode: 'lines', 
+            line: {
+                color: 'green',
+                width:1
+            }
+            };
+
+            // var ch1__ = {
+            // x: nx,
+            // y: chandelier1_,
+            // mode: 'lines',
+            // type: 'scatter', 
+            // line: {
+            //     color: 'red',
+            //     width:1
+            // }
+            
+            // };
+            // var ch2__ = {
+            // x: nx,
+            // y: chandelier2_,
+            // mode: 'lines',
+            // type: 'scatter', 
+            // line: {
+            //     color: 'blue',
+            //     width:1
+            // }
+            
+            // };
+            
+
+
+            // var chand_line1 = {
+            // x: theChand1Key,
+            // y: theChand1Val,
+            // mode: 'markers', 
+            // marker: {
+            //     color: 'red',
+            //     width:5
+            // }
+            
+            // };
+
+            // var chand_line2 = {
+            //     x: theChand2Key,
+            //     y: theChand2Val,
+            //     mode: 'markers', 
+            //     marker: {
+            //         color: 'blue',
+            //         width:5
+            //     } 
+            // };
+
+            var supDown = {
+            x: superDownx,
+            y: superDowny,
+            mode: 'markers', 
+            marker: {
+                color: 'yellow',
+                width:5
+            }
+            
+            };
+            var supUp = {
+            x: superUpx,
+            y: superUpy,
+            mode: 'markers', 
+            marker: {
+                color: 'green',
+                width:5
+            }
+            
+            };
+            
+
+        
+        bl = false
+        for(var i = 0;i<supertrend.length;i++){
+            if (supertrend[i] > 0){
+                bl = true;
+                break
+            }
+        }
+        // var data = [trace1,zlema_line,ch1__,ch2__,supUp,supDown];
+        // var data = [trace1,zlema_line,zlema_line2,zlema_line3,ch1__,ch2__];
+        var data = [trace1,zlema_line,zlema_line2,zlema_line3];
+        if (bl){
+            // data = [trace1,zlema_line,zlema_line2,zlema_line3,ch1__,ch2__,supUp,supDown];
+            data = [trace1,zlema_line,zlema_line2,zlema_line3,supUp,supDown];
+        }
+
+
+        var layout = {
+            dragmode: 'zoom',
+            height: size,
+            showlegend: false,
+            xaxis: {
+                rangeslider: {
+                    visible: false
+                }
+            }
+        }; 
+
+        Plotly.newPlot(div, data, layout);
+
+        // var data = [
+        // {
+        //     x: nx,
+        //     y: vols,
+        //     type: 'bar'
+        // }
+        // ];
+
+        // Plotly.newPlot('myDiv6', data,layout);
+    }
+
+    function conDt( rdt){
+        rdt = rdt.toString()
+        return new Date(`${rdt[0]}${rdt[1]}${rdt[2]}${rdt[3]}-${rdt[4]}${rdt[5]}-${rdt[6]}${rdt[7]}`)
+    }
+
+    function plotHistory(xArr, startArr, closeArr, highArr, lowArr, vols) {
+        nx = xArr.map(conDt)
+        console.log(xArr)
+        console.log(startArr)
+        console.log(closeArr)
+        console.log(highArr)
+        console.log(vols)
+
+        var trace1 = {
+
+        x: nx,
+
+        close: closeArr,
+
+        decreasing: { line: { color: '#7F7F7F' } },
+
+        high: highArr,
+
+        increasing: { line: { color: '#17BECF' } },
+
+        line: { color: 'rgba(31,119,180,1)' },
+
+        low: lowArr,
+
+        open: startArr,
+
+        type: 'candlestick',
+        xaxis: 'x',
+        yaxis: 'y'
+        };
+
+        var data = [trace1];
+
+        var layout = {
+        dragmode: 'zoom',
+        height: 800,
+        showlegend: false,
+        xaxis: {
+            rangeslider: {
+                visible: false
+            }
+        }
+        }; 
+
+        Plotly.newPlot('myDiv5', data, layout);
+
+        var data = [
+        {
+            x: nx,
+            y: vols,
+            type: 'bar'
+        }
+        ];
+
+        // Plotly.newPlot('myDiv6', data,layout);
+    }
+
+    function plotOneLine(xArr,yArr,divname,ttl) {
+        nx = xArr.map(conDt)
+         
+        var trace1 = {
+            x: nx,
+            y: yArr,
+            mode: 'lines',
+            type: 'scatter'
+            
+            };
+
+        var data = [trace1];
+
+        var layout = {
+        dragmode: 'zoom',
+        title:ttl,
+        height: 400,
+        showlegend: false,
+        xaxis: {
+            rangeslider: {
+                visible: false
+            }
+        }
+        }; 
+
+        Plotly.newPlot(divname, data, layout); 
+    }
+
+    function plotTwoLines(xArr,yArr1,yArr2,divname,ttl) {
+        nx = xArr.map(conDt)
+         
+        var trace1 = {
+            x: nx,
+            y: yArr1,
+            mode: 'lines',
+            type: 'scatter'
+            
+            };
+
+            var trace2 = {
+            x: nx,
+            y: yArr2,
+            mode: 'lines',
+            type: 'scatter'
+            
+            };
+
+
+        var data = [trace1,trace2];
+
+        var layout = {
+            title:ttl,
+        dragmode: 'zoom',
+        height: 400,
+        showlegend: false,
+        xaxis: {
+            rangeslider: {
+                visible: false
+            }
+        }
+        }; 
+
+        Plotly.newPlot(divname, data, layout); 
+    }
+
+    function plotHawkeye(xArr,greenVol,redVol,whiteVol,divname,ttl){
+        nx = xArr.map(conDt)
+         
+        var trace1 =  
+        {
+            x: nx,
+            y: greenVol,
+            marker: {color: 'green'},
+            type: 'bar'
+        }; 
+
+        var trace2 =  
+        {
+            x: nx,
+            y: redVol,
+            marker: {color: 'red'},
+            type: 'bar'
+        } ;
+        var trace3 =  
+        {
+            x: nx,
+            y: whiteVol,
+            marker: {color: 'gray'},
+            type: 'bar'
+        } ;
+        
+        var data = [trace1,trace2,trace3];
+
+        var layout = {
+            title:ttl,
+            dragmode: 'zoom',
+            height: 300,
+            showlegend: false,
+            xaxis: {
+                rangeslider: {
+                    visible: false
+                }
+            }
+        }; 
+
+        Plotly.newPlot(divname, data,layout);
+    }
+
+    function plotWeiz(xArr,greenVol,redVol,divname,ttl){
+        nx = xArr.map(conDt)
+         
+        var trace1 =  
+        {
+            x: nx,
+            y: greenVol,
+            marker: {color: 'green'},
+            type: 'bar'
+        } ;
+
+
+        var trace2 =  
+        {
+            x: nx,
+            y: redVol,
+            marker: {color: 'red'},
+            type: 'bar'
+        } ;
+        
+        var data = [trace1,trace2];
+
+        var layout = {
+            title:ttl,
+            dragmode: 'zoom',
+            height: 300,
+            showlegend: false,
+            xaxis: {
+                rangeslider: {
+                    visible: false
+                }
+            }
+        }; 
+
+        Plotly.newPlot(divname, data,layout);
+    }
+
+    function plotHawkeye2(xArr,greenVol,redVol,whiteVol,divname,ttl){
+        nx = xArr ;
+         
+        var trace1 =  
+        {
+            x: nx,
+            y: greenVol,
+            marker: {color: 'green'},
+            type: 'bar'
+        }; 
+
+        var trace2 =  
+        {
+            x: nx,
+            y: redVol,
+            marker: {color: 'red'},
+            type: 'bar'
+        } ;
+        var trace3 =  
+        {
+            x: nx,
+            y: whiteVol,
+            marker: {color: 'gray'},
+            type: 'bar'
+        } ;
+        
+        var data = [trace1,trace2,trace3];
+
+        var layout = {
+            title:ttl,
+            dragmode: 'zoom',
+            height: 300,
+            showlegend: false,
+            xaxis: {
+                rangeslider: {
+                    visible: false
+                }
+            }
+        }; 
+
+        Plotly.newPlot(divname, data,layout);
+    }
+
+    function plotWeiz2(xArr,greenVol,redVol,divname,ttl){
+        nx = xArr ;
+         
+        var trace1 =  
+        {
+            x: nx,
+            y: greenVol,
+            marker: {color: 'green'},
+            type: 'bar'
+        } ;
+
+
+        var trace2 =  
+        {
+            x: nx,
+            y: redVol,
+            marker: {color: 'red'},
+            type: 'bar'
+        } ;
+        
+        var data = [trace1,trace2];
+
+        var layout = {
+            title:ttl,
+            dragmode: 'zoom',
+            height: 300,
+            showlegend: false,
+            xaxis: {
+                rangeslider: {
+                    visible: false
+                }
+            }
+        }; 
+
+        Plotly.newPlot(divname, data,layout);
+    }
+
+
+    function plotOneLine2(xArr,yArr,divname,ttl) {
+        nx = xArr ;
+         
+        var trace1 = {
+            x: nx,
+            y: yArr,
+            mode: 'lines',
+            type: 'scatter'
+            
+            };
+
+        var data = [trace1];
+
+        var layout = {
+        dragmode: 'zoom',
+        title:ttl,
+        height: 400,
+        showlegend: false,
+        xaxis: {
+            rangeslider: {
+                visible: false
+            }
+        }
+        }; 
+
+        Plotly.newPlot(divname, data, layout); 
+    }
+
+    function plotTwoLines2(xArr,yArr1,yArr2,divname,ttl) {
+        nx = xArr ;
+         
+        var trace1 = {
+            x: nx,
+            y: yArr1,
+            mode: 'lines',
+            type: 'scatter'
+            
+            };
+
+            var trace2 = {
+            x: nx,
+            y: yArr2,
+            mode: 'lines',
+            type: 'scatter'
+            
+            };
+
+
+        var data = [trace1,trace2];
+
+        var layout = {
+            title:ttl,
+        dragmode: 'zoom',
+        height: 400,
+        showlegend: false,
+        xaxis: {
+            rangeslider: {
+                visible: false
+            }
+        }
+        }; 
+
+        Plotly.newPlot(divname, data, layout); 
+    }
+
+
+    
+    function plotMe(xArr, startArr, closeArr, highArr, lowArr, vols) {
+        var trace1 = {
+
+            x: xArr,
+
+            close: closeArr,
+
+            decreasing: { line: { color: '#7F7F7F' } },
+
+            high: highArr,
+
+            increasing: { line: { color: '#17BECF' } },
+
+            line: { color: 'rgba(31,119,180,1)' },
+
+            low: lowArr,
+
+            open: startArr,
+
+            type: 'candlestick',
+            xaxis: 'x',
+            yaxis: 'y'
+        };
+
+        var data = [trace1];
+
+        var layout = {
+            dragmode: 'zoom',
+            showlegend: false,
+            xaxis: {
+                rangeslider: {
+                    visible: false
+                }
+            }
+        }; 
+
+        Plotly.newPlot('myDiv', data, layout);
+
+        var data = [
+            {
+                x: xArr,
+                y: vols,
+                type: 'bar'
+            }
+            ];
+
+        Plotly.newPlot('myDiv2', data);
+        
+
+        var trace1 = {
+
+            x: xArr,
+
+            close: closeArr.map(mapMe),
+
+            decreasing: { line: { color: '#7F7F7F' } },
+
+            high: highArr.map(mapMe),
+
+            increasing: { line: { color: '#17BECF' } },
+
+            line: { color: 'rgba(31,119,180,1)' },
+
+            low: lowArr.map(mapMe),
+
+            open: startArr.map(mapMe),
+
+            type: 'candlestick',
+            xaxis: 'x',
+            yaxis: 'y'
+            };
+
+            var data = [trace1];
+
+            var layout = {
+            dragmode: 'zoom',
+            showlegend: false,
+            xaxis: {
+                rangeslider: {
+                    visible: false
+                }
+            }
+            }; 
+
+        Plotly.newPlot('myDiv3', data, layout);
+
+    }
+    function mapMe(num){
+            return givePercentSigned(num,yfinal)
+    }
+</script>
+
+
+
+<script>
+    function givePercentSigned(num, base) {
+        if (num > base) {
+            return -1 * Math.trunc((base - num) / base * 10000) / 100
+        } else if (base > num) {
+            return Math.trunc((num - base) / base * 10000) / 100
+        } else {
+            return 0
+        }
+    }
+    function decoratePriceChange(pc) {
+        if (pc > 0) {
+            return "<span class=' risePrice ' >(" + pc + ")</span>"
+        } else if (pc < 0) {
+            return '<span class=" fallPrice ">(' + pc + ")</span>"
+        }
+
+        return "<span>(" + pc + ")</span>"
+    }
+</script>
+
+<script>
+    var hmslider = document.getElementById("hourRange");
+    // hmoutput.innerHTML = hmslider.value; // Display the default slider value
+    var hour = 8;
+    var minute = 30;
+    var second = 0;
+    var rTimes = []
+    var rLast = []
+    var rLastMarker = []
+    var rBuy = []
+    var rBuyMarker = []
+    var rSell = []
+    var rSellMarker = []
+
+    function hourChanged(el){
+        hour = Math.floor(el.value / 60);
+        minute = el.value - hour * 60;
+        updateTime();
+    }
+    // Update the current slider value (each time you drag the slider handle)
+    hmslider.oninput = function () {
+        hourChanged(this)
+
+    }
+
+    var secslider = document.getElementById("secRange");
+    var secoutput = document.getElementById("sec");
+    var final = 0
+    var yfinal = 0
+    var shortname = ""
+    var ddate = ""
+    secoutput.innerHTML = secslider.value; // Display the default slider value
+    document.addEventListener("keydown", keyDownTextField, false);
+
+    function keyDownTextField(e) {
+        var keyCode = e.keyCode;
+        if(keyCode== ("Z").charCodeAt(0)) {
+            el = document.querySelector('#secRange');
+            el.focus() ;
+        }else if ((keyCode== ("A").charCodeAt(0))){
+            el = document.querySelector('#hourRange');
+            el.focus() ;
+        }else if ((keyCode== ("X").charCodeAt(0))){
+            el = document.querySelector('#secRange');
+            el.focus();
+            el.value = 0 ;
+        }else if ((keyCode==  13)){
+            if (timeList.length>0){
+                timeIndx++;
+                if(timeIndx<timeList.length){
+                    gotoTime(timeList[timeIndx]);
+                }else{
+                    timeIndx--;
+                }
+            } 
+        }else if ((keyCode== 8)){ 
+            if (timeList.length>0){
+                timeIndx--;
+                if(timeIndx>=0){
+                    gotoTime(timeList[timeIndx]);
+                }else{
+                    timeIndx++;
+                }
+            } 
+        }else if(keyCode == ("W").charCodeAt(0) ){
+            Blink.msg("devel","");
+        }else if(keyCode== ("V").charCodeAt(0)){
+            setTimeout(async () => {
+                const text = await navigator.clipboard.readText();
+                console.log(text);
+                gotoNemad(text)
+                }, 10);
+            // Blink.msg("run", "");
+        }else if(keyCode== ("1").charCodeAt(0)){
+            //  alert("1")
+             genPerid(1)
+        }else if(keyCode== ("2").charCodeAt(0)){
+            //  alert("2")
+             genPerid(2)
+        
+        }else if(keyCode== ("3").charCodeAt(0)){
+            //  alert("2")
+             genPerid(3)
+        
+        }else if(keyCode== ("4").charCodeAt(0)){
+            //  alert("2")
+             genPerid(4)
+        
+        }else if(keyCode== ("5").charCodeAt(0)){
+            //  alert("2")
+             genPerid(5)
+        
+        }else if(keyCode== ("6").charCodeAt(0)){
+            //  alert("2")
+             genPerid(6)
+        
+        }else if(keyCode== ("7").charCodeAt(0)){
+            //  alert("2")
+             genPerid(7)
+        
+        }else if(keyCode== ("8").charCodeAt(0)){
+            //  alert("2")
+             genPerid(8)
+        
+        }else if(keyCode== ("9").charCodeAt(0)){
+            //  alert("2")
+             genPerid(9)
+        }else if(keyCode== ("0").charCodeAt(0)){
+            //  alert("2")
+             genPerid(10)
+        }else if(keyCode== ("O").charCodeAt(0)){
+            //  alert("2")
+             genPerid(15)
+        }else if(keyCode== ("P").charCodeAt(0)){
+            //  alert("2")
+             genPerid(20)
+        }else if(keyCode== ("Z").charCodeAt(0)){
+            //  alert("2")
+             el = document.getElementById("showhidd");
+             el.click();
+        }else if(keyCode== ("X").charCodeAt(0)){
+            //  alert("2")
+            //  genPerid(20)
+            el = document.getElementById("showhid1");
+            el.click();
+        }else if(keyCode== ("C").charCodeAt(0)){
+            //  alert("2")
+            //  genPerid(20)
+            el = document.getElementById("showhid5");
+            el.click();
+        }
+    }
+    function genPerid(num){
+        Blink.msg("loadByPeriod",num);
+    }
+
+    function gotoNemad(n){
+        Blink.msg("loadNemad", n);
+    }
+
+    function gotoTime(tm){
+        arr = tm.toString().split(":")
+        hmslider.value = parseInt(arr[0]) * 60 + parseInt(arr[1])
+        secslider.value = parseInt(arr[2])
+    }
+    // Update the current slider value (each time you drag the slider handle)
+    function secChanged(el){
+        vv = Math.floor(el.value);
+        if(vv==60){
+            el.value = 0
+            hmslider.stepUp(1)
+            vv = 0
+        }
+        if(vv==-60){
+            el.value = 0
+            hmslider.stepDown(1)
+            vv = 0
+        }
+        if (vv < 0) {
+            second = 60 + vv;
+            hour = Math.floor(hmslider.value / 60);
+            minute = hmslider.value - hour * 60;
+            minute--;
+            if (minute < 0) {
+                minute += 60;
+                hour--;
+            }
+        } else {
+            hour = Math.floor(hmslider.value / 60);
+            minute = hmslider.value - hour * 60;
+            second = el.value;
+        }
+        updateTime();
+    }
+    secslider.oninput = function () {
+        secChanged(this)
+
+    }
+
+    function updateFirstData(yf, first, min, max) {
+        dd = document.getElementById("yfinal")
+        dd.innerHTML = parseInt(yf).format(0, 3, '.', ',') + "$";
+        yfinal = yf
+        dd = document.getElementById("first")
+        dd.innerHTML = parseInt(first).format(0, 3, '.', ',') + "$ " + decoratePriceChange(givePercentSigned(first, yf));
+        dd = document.getElementById("lowest")
+        dd.innerHTML = min.format(0, 3, '.', ',') + " $ " ;
+        dd = document.getElementById("highest")
+        dd.innerHTML = max.format(0, 3, '.', ',') + " $ " ;
+
+    }
+    function updateTime() {
+        secoutput.innerHTML = hour + ":" + minute + ":" + second;
+        Blink.msg("timeChanged", [parseInt(hour), parseInt(minute), parseInt(second)]);
+    }
+
+    function updateQu1(val) {
+        dd = document.getElementById("sell1_nom")
+        console.log(val)
+        dd.innerHTML = val
+    }
+    function updatePrice(time, fnl, last, numTrans, volume, min, max) {
+
+        dd = document.getElementById("final");
+        dd.innerHTML = parseInt(fnl).format(0, 3, '.', ',') + "$ " + decoratePriceChange(givePercentSigned(fnl, yfinal));
+        final = fnl;
+        dd = document.getElementById("last");
+        dd.innerHTML = parseInt(last).format(0, 3, '.', ',') + "$  " + decoratePriceChange(givePercentSigned(last, yfinal));
+        dd = document.getElementById("total");
+        dd.innerHTML = numTrans;
+        dd = document.getElementById("volume");
+        dd.innerHTML = volume.format(0, 3, '.', ',');
+        dd = document.getElementById("valu");
+        dd.innerHTML = (volume * yfinal).format(0, 3, '.', ',') + "$";
+
+        dd = document.getElementById("low")
+        dd.innerHTML = min.format(0, 3, '.', ',') + "$ " + decoratePriceChange(givePercentSigned(min, yfinal));
+        dd = document.getElementById("high")
+        dd.innerHTML = max.format(0, 3, '.', ',') + "$ " + decoratePriceChange(givePercentSigned(max, yfinal));
+
+
+    }
+    function updateQu(number, noBuy, volBuy, priceBuy, noSell, volSell, priceSell) {
+        elNomSell = document.getElementById("sell" + number + "_nom");
+        elVolSell = document.getElementById("sell" + number + "_vol");
+        elPriceSell = document.getElementById("sell" + number + "_price");
+        elDarsSell = document.getElementById("sell" + number + "_Time");
+
+        // elDarsSell.innerHTML =  decoratePriceChange(givePercentSigned(priceSell,yfinal));
+        
+        setQuElement(elNomSell,noSell)
+        
+
+         
+
+        setQuElement(elVolSell,volSell.format(0, 3, '.', ',') )
+
+
+        setQuElement(elPriceSell,priceSell.format(0, 3, '.', ',') + " $" + decoratePriceChange(givePercentSigned(priceSell, yfinal)));
+
+        elNomBuy = document.getElementById("buy" + number + "_nom");
+        elVolBuy = document.getElementById("buy" + number + "_vol");
+        elPriceBuy = document.getElementById("buy" + number + "_price");
+        elDarsBuy = document.getElementById("buy" + number + "_Time");
+        // elDarsBuy.innerHTML =  decoratePriceChange(givePercentSigned(priceBuy,yfinal));
+
+        setQuElement(elNomBuy, noBuy);
+        setQuElement(elVolBuy ,volBuy.format(0, 3, '.', ','));;
+        setQuElement(elPriceBuy, priceBuy.format(0, 3, '.', ',') + "$ " + decoratePriceChange(givePercentSigned(priceBuy, yfinal)));
+
+
+        elDarsBuy = document.getElementById("bs" + number + "_diff");
+        setQuElement(elDarsBuy, (givePercentSigned(priceSell, yfinal) - givePercentSigned(priceBuy, yfinal)).format(2, 3, '.', ','));
+
+    }
+
+    function setQuElement(el,val){
+        anim = false;
+        reserved = val;
+        if(el.innerHTML.toString()!= reserved.toString()){
+            anim = true;
+        }else{
+            console.log(`f1 ${el.innerHTML}`)
+            console.log(`f2 ${reserved}`)
+        }
+        el.innerHTML = reserved;
+        if (anim){ 
+            vchanged(el);
+        }
+    }
+
+    timeIndx = -1
+    timeList = []
+
+    
+        
+
+    function fillTitle(name, dt,timels,fullName,bgr,cgr) {
+        dd = document.getElementById("shortname");
+        dd.innerHTML = name
+        dd = document.getElementById("ddate");
+        dd.innerHTML = dt
+        shortname = name
+        ddate = dt
+
+        timeList = timels
+        for (i=0;i<timels.length;i++){
+            console.log(timels[i])
+        }
+
+        dd = document.getElementById("fullName");
+        dd.innerHTML = fullName;
+        dd = document.getElementById("bgroup");
+        if (bgr == 1){
+            dd.innerHTML = "بورس"
+        }else if(bgr == 2){
+            dd.innerHTML = "فرابورس"
+        }else if(bgr == 3){
+            dd.innerHTML = "پایه زرد"
+        }else if(bgr == 4){
+            dd.innerHTML = "پایه نارنجی"
+        }
+        dd = document.getElementById("cgroup");
+        dd.innerHTML = cgr;
+    }
+
+    function detLoading(mTimes,mPrice,mMarker,sumVol,sumTrans,yfinal){
+        yy = [];
+        for (i=0;i<mTimes.length;i++){
+            tm = new Date(2020,1,1,parseInt(`${mTimes[i][0]}${mTimes[i][1]}`),parseInt(`${mTimes[i][3]}${mTimes[i][4]}`),parseInt(`${mTimes[i][6]}${mTimes[i][7]}`));
+            yy.push(tm);
+        }
+
+        zz = [];
+        for (v=0;v<mPrice.length;v++){
+            zz.push(givePercentSigned(mPrice[v],yfinal));
+        } 
+        
+        rTimes = yy.concat(rTimes)
+        rLast = zz.concat(rLast)
+        rLastMarker = mMarker.concat(rLastMarker)
+        redraw()
+    }
+
+    
+    function drawRsi(xVals,yVals){
+        drawRsiName(xVals,yVals,"myDiv23")
+    }
+    function drawRsiName(xVals,yVals,name){
+        // console.log(xVals + " x");
+        // console.log(yVals + " y");
+        // theX = Array()
+        // for(var i=1;i<=xVals.length;i++){
+        //     theX.push(i);
+        // }
+        topLine = Array();
+        bottomLine = Array();
+        midline = Array();
+        for(var i=0;i<yVals.length;i++){
+            topLine.push(80);
+            bottomLine.push(20);
+            midline.push(50)
+        }
+        var trace1 = {
+            x: xVals,
+            y: yVals,
+            mode: 'lines',
+            type: 'scatter'
+            
+            };
+            var trace2 = {
+            x: xVals,
+            y: topLine,
+            mode: 'lines',
+            type: 'scatter'
+            };
+            var trace3 = {
+            x: xVals,
+            y: bottomLine,
+            mode: 'lines',
+            type: 'scatter'
+            };
+            var trace4 = {
+            x: xVals,
+            y: midline,
+            mode: 'lines',
+            type: 'scatter'
+            };
+            
+
+//             var layout = {
+//   xaxis: {
+//     tickmode: "array", // If "array", the placement of the ticks is set via `tickvals` and the tick text is `ticktext`.
+//     tickvals: theX,
+//     ticktext: xVals
+//   }
+// }
+
+    Plotly.newPlot(name, [ trace1,trace2,trace3,trace4]);
+    }
+
+    function drawMacdName(xVals,yMac,ySignal,yHisto,name){
+
+        console.log(xVals + " x");
+        console.log(yMac + " y1");
+        console.log(ySignal + " y2");
+        console.log(yHisto + " y3");
+        
+        yMac2 = []
+        ySignal2 = []
+        yHisto2 = []
+
+        for (var i=0;i<yMac.length;i++){
+            yMac2.push( (yMac[i]/yfinal) * 100 )
+            ySignal2.push((ySignal[i]/yfinal) * 100)
+            yHisto2.push((yHisto[i]/yfinal) * 100)
+        }
+        
+        var trace1 = {
+            x: xVals,
+            y: yMac2,
+            mode: 'lines',
+            type: 'scatter',
+            marker: {color:"blue"}
+            };
+            var trace2 = {
+            x: xVals,
+            y: ySignal2,
+            mode: 'lines',
+            type: 'scatter',
+            marker: {color:"red"}
+            };
+            
+            xGreen = Array()
+            yGreen = Array()
+            xRed = Array()
+            yRed = Array()
+
+            
+            for (var i=0;i<xVals.length;i++){
+                y = yHisto2[i]
+                if ( y >=0){
+                    xGreen.push(xVals[i])
+                    yGreen.push(y)
+                }else{
+                    xRed.push(xVals[i])
+                    yRed.push(y)
+                }
+            }
+
+            var trace3 = {
+            x: xGreen,
+            y: yGreen,
+            type: 'bar',
+            marker: {color:"green"}
+            };
+
+            var trace4 = {
+            x: xRed,
+            y: yRed,
+            type: 'bar',
+            marker: {color:"red"}
+            };
+
+            
+
+        Plotly.newPlot(name, [ trace1,trace2,trace3,trace4]);
+    }
+
+
+    function redraw(){
+        var trace1 = {
+            x: rTimes,
+            y: rLast,
+            mode: 'markers',
+            type: 'scatter'
+            };
+
+            var trace2 = {
+            x: rTimes,
+            y: rLast,
+            mode: 'lines',
+            type: 'scatter'
+            };
+
+            var trace3 = {
+            x: rTimes ,
+            y: rLast,
+            marker: {
+                color: 'rgba(17, 157, 255,.34)',
+                size: normalize(rLastMarker,20),
+                // size: 20,
+                line: {
+                color: 'rgb(231, 99, 250)',
+                width: 1
+                }
+            },
+            mode: 'lines+markers',
+            type: 'scatter'
+            };
+
+            var data = [ trace3];
+
+            Plotly.newPlot('myDiv100', data);
+    }
+    function normalize(ls,mx){
+        res = [];
+        max = Math.max(...ls);
+        for (v=0;v<ls.length;v++){
+            res.push(Math.floor((ls[v]/max) * mx));
+        }
+        console.log(res)
+        return res;
+    }
+
+    Blink.msg("loaded", "");
+</script>
+
+</html>
